@@ -43,3 +43,7 @@ The main H1, wordmarks, page title and company mentions now read StoreWell Globa
 ## Publication validation
 
 The skip link was removed at user request; semantic landmarks, labelled navigation, and visible keyboard-focus styles remain. JavaScript syntax, product JSON and all 14 local image paths were checked before publication. Earlier desktop/mobile functional checks passed before this narrow removal.
+
+## Manufacturer-name presentation update
+
+At user request, manufacturer names are omitted from product tiles, image alt text, catalogue/About copy, enquiry preselection and the product dropdown. Category labels replace the tile manufacturer labels. The manufacturer and source fields remain in product data for provenance and maintenance; these static data files are still publicly accessible. Photos, product names, product identities and sources are unchanged.

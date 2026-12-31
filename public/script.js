@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 document.getElementById('year').textContent = new Date().getFullYear();
 const navigation = document.getElementById('navigation');
 const menu = document.querySelector('.menu-toggle');
@@ -30,13 +30,13 @@ function productCard(product) {
   placeholder();
   if (product.image) { const image = document.createElement('img'); image.src = product.image; image.alt = product.imageAlt || product.title; image.loading = 'lazy'; image.decoding = 'async'; image.addEventListener('error', placeholder); media.replaceChildren(image); }
   const body = document.createElement('div'); body.className = 'product-body';
-  body.append(textElement('p', product.manufacturer, 'eyebrow'), textElement('h3', product.title), textElement('p', product.description));
+  body.append(textElement('p', product.category === 'kitchen' ? 'Kitchen Accessories' : 'Bathroom Accessories', 'eyebrow'), textElement('h3', product.title), textElement('p', product.description));
   if (product.specifications.length) body.append(textElement('p', product.specifications.join(' · '), 'specs'));
-  const button = textElement('button', 'Enquire About This Product', 'text-link'); button.type = 'button'; button.dataset.enquire = product.title + ' — ' + product.manufacturer; button.setAttribute('aria-label', 'Enquire about ' + product.title); body.append(button); card.append(media, body); return card;
+  const button = textElement('button', 'Enquire About This Product', 'text-link'); button.type = 'button'; button.dataset.enquire = product.title; button.setAttribute('aria-label', 'Enquire about ' + product.title); body.append(button); card.append(media, body); return card;
 }
 fetch('products.json').then(response => { if (!response.ok) throw new Error('Catalogue unavailable'); return response.json(); }).then(products => {
   grid.replaceChildren(...products.map(productCard));
-  products.forEach(product => interest.add(new Option(product.title + ' — ' + product.manufacturer)));
+  products.forEach(product => interest.add(new Option(product.title)));
   document.querySelector('.filters').hidden = false;
   function filter(category) {
     let visible = 0;
