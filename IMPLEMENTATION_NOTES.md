@@ -48,3 +48,7 @@ Publication uses the unchanged workflow `.github/workflows/pages.yml` on pushes 
 Original logo assets are hosted in `public/assets/manufacturers/` and referenced, with provenance, in `public/manufacturers.json`. Perdiem and Dazzle are unchanged original website files; Assess is a straight native-resolution crop from the user-provided 2021 brochure, retaining original colours, lettering and proportions. CSS uses object-fit contain without recolouring or filters.
 
 All 535 entries now carry manufacturer attribution. Kitchen attribution follows the left/right printed-page footer branding in the co-branded catalogue; the shared technical-reference entry retains Assess / Perdiem. Bathroom entries identify Dazzle. No authorized/exclusive-distributor claim was added. Product cards and email selections show this attribution. The section is on the home page and linked from every page’s header.
+
+## Products navigation appearance
+
+Removed the separate chevron button from all four headers at user request. Desktop opens categories on hover or keyboard focus; ArrowDown enters the menu and Escape closes it. Products remains a direct catalogue link. On mobile, the first tap opens the categories and a second tap follows the Products link; category links and View all products remain available. No arrow is drawn beside Products.

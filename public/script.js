@@ -7,7 +7,7 @@ function resetMenu() { menu.hidden = !mobile.matches; navigation.hidden = mobile
 resetMenu();
 mobile.addEventListener('change', resetMenu);
 menu.addEventListener('click', () => { navigation.hidden = !navigation.hidden; menu.setAttribute('aria-expanded', String(!navigation.hidden)); });
-navigation.addEventListener('click', event => { if (event.target.closest('a') && mobile.matches) { navigation.hidden = true; menu.setAttribute('aria-expanded', 'false'); } });
+navigation.addEventListener('click', event => { if (!event.defaultPrevented && event.target.closest('a') && mobile.matches) { navigation.hidden = true; menu.setAttribute('aria-expanded', 'false'); } });
 const interest = document.getElementById('interest');
 const pageType = document.body.dataset.page || 'home';
 const grid = document.getElementById('product-grid');
@@ -44,7 +44,9 @@ const productsMenu = document.getElementById('products-menu');
 const categoriesToggle = document.getElementById('categories-toggle');
 const productsNav = document.querySelector('.products-nav');
 function setCategories(open) { productsNav.classList.toggle('is-open', open); categoriesToggle.setAttribute('aria-expanded', String(open)); }
-categoriesToggle.addEventListener('click', () => setCategories(!productsNav.classList.contains('is-open')));
+categoriesToggle.addEventListener('click', event => { if (mobile.matches && !productsNav.classList.contains('is-open')) { event.preventDefault(); setCategories(true); } });
+productsNav.addEventListener('focusin', () => { if (!mobile.matches) setCategories(true); });
+categoriesToggle.addEventListener('keydown', event => { if (event.key === 'ArrowDown') { event.preventDefault(); setCategories(true); productsMenu.querySelector('a')?.focus(); } });
 productsNav.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse' && !mobile.matches) setCategories(true); });
 productsNav.addEventListener('pointerleave', () => { if (!productsNav.contains(document.activeElement) && !mobile.matches) setCategories(false); });
 productsNav.addEventListener('focusout', () => setTimeout(() => { if (!productsNav.contains(document.activeElement)) setCategories(false); }, 0));
