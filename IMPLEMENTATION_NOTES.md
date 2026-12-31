@@ -1,4 +1,4 @@
-﻿# StoreWell Global LLC — brochure catalogue
+# StoreWell Global LLC — brochure catalogue
 
 ## Current implementation
 
@@ -15,7 +15,7 @@
 
 The user-provided Dazzle Brochure (May-2026) .pdf (52 scanned pages) is ordered first. The Perdiem Catalog-2021.pdf (27 scanned spreads) follows it. Within each PDF, product entries follow source-page order. Non-product cover/company/contact/contents pages were excluded. Text on scanned pages was read with Windows OCR and compared with rendered page overviews; source file, source page, source title and brochure order remain with every product.
 
-Manufacturer names remain absent from visible site copy, card labels, enquiry selections and image alt text. No manufacturer contacts, brochure prices, certification claims, engineering promises or inferred delivery guarantees were added.
+Manufacturer names have been restored on product cards and enquiry selections at the user’s request. A Manufacturers we work with section presents the original Assess, Perdiem and Dazzle logos. No manufacturer contacts, brochure prices, certification claims, engineering promises or inferred delivery guarantees were added.
 
 ## Images and limitations
 
@@ -42,3 +42,9 @@ Run `python -m http.server 4173 --bind 127.0.0.1 --directory public` and open ht
 Edit product entries in `public/products.json`; edit menu ordering/names in `public/categories.json`. Shared behavior and styling live in `public/script.js` and `public/styles.css`. Header/footer markup is repeated across the four static HTML files; keep those in sync when editing navigation or contacts. Each route has its own title, description and canonical URL.
 
 Publication uses the unchanged workflow `.github/workflows/pages.yml` on pushes to `main`. Validate the live routes, metadata, data files, representative images and deployment status after publishing.
+
+## Manufacturer visibility and logos
+
+Original logo assets are hosted in `public/assets/manufacturers/` and referenced, with provenance, in `public/manufacturers.json`. Perdiem and Dazzle are unchanged original website files; Assess is a straight native-resolution crop from the user-provided 2021 brochure, retaining original colours, lettering and proportions. CSS uses object-fit contain without recolouring or filters.
+
+All 535 entries now carry manufacturer attribution. Kitchen attribution follows the left/right printed-page footer branding in the co-branded catalogue; the shared technical-reference entry retains Assess / Perdiem. Bathroom entries identify Dazzle. No authorized/exclusive-distributor claim was added. Product cards and email selections show this attribution. The section is on the home page and linked from every page’s header.

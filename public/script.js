@@ -25,6 +25,7 @@ document.addEventListener('click', event => {
   if (trigger) { event.preventDefault(); selectInterest(trigger.dataset.enquire || trigger.dataset.interest); }
 });
 function textElement(tag, text, className) { const element = document.createElement(tag); element.textContent = text; if (className) element.className = className; return element; }
+function productLabel(product) { return product.title + ' — ' + product.manufacturer + (product.specifications.length ? ' (' + product.specifications.join(', ') + ')' : ''); }
 function productCard(product) {
   const card = document.createElement('article'); card.className = 'product-card'; card.dataset.category = product.category;
   const media = document.createElement('div'); media.className = 'product-media ' + product.category;
@@ -32,10 +33,10 @@ function productCard(product) {
   placeholder();
   if (product.image) { const image = document.createElement('img'); image.src = '/' + product.image; image.alt = product.imageAlt || product.title; image.loading = 'lazy'; image.decoding = 'async'; image.addEventListener('error', placeholder); media.replaceChildren(image); }
   const body = document.createElement('div'); body.className = 'product-body';
-  body.append(textElement('p', product.category === 'kitchen' ? 'Kitchen Accessories' : 'Bathroom Accessories', 'eyebrow'), textElement('h3', product.title), textElement('p', product.description));
+  body.append(textElement('p', product.category === 'kitchen' ? 'Kitchen Accessories' : 'Bathroom Accessories', 'eyebrow'), textElement('h3', product.title), textElement('p', 'Manufacturer: ' + product.manufacturer, 'product-manufacturer'), textElement('p', product.description));
   if (product.imageScope === 'collection') { const reference = textElement('a', 'View brochure range image', 'image-reference'); reference.href = '/' + product.imageFull; reference.target = '_blank'; reference.rel = 'noopener'; reference.setAttribute('aria-label', 'View ' + product.collection + ' range image in a new tab'); body.append(textElement('p', 'Collection reference image — several products shown.', 'image-note'), reference); }
   if (product.specifications.length) body.append(textElement('p', product.specifications.join(' · '), 'specs'));
-  const button = textElement('button', 'Enquire About This Product', 'text-link'); button.type = 'button'; button.dataset.enquire = product.title + (product.specifications.length ? ' (' + product.specifications.join(', ') + ')' : ''); button.setAttribute('aria-label', 'Enquire about ' + product.title); body.append(button); card.append(media, body); return card;
+  const button = textElement('button', 'Enquire About This Product', 'text-link'); button.type = 'button'; button.dataset.enquire = productLabel(product); button.setAttribute('aria-label', 'Enquire about ' + product.title); body.append(button); card.append(media, body); return card;
 }
 const more = document.getElementById('show-more');
 const collectionSelect = document.getElementById('collection-filter');
@@ -64,7 +65,7 @@ Promise.all([fetch('/products.json').then(r => { if (!r.ok) throw Error(); retur
   collectionSelect.value = activeCollection;
   if (activeCollection !== 'all') activeCategory = categories.find(c => c.id === activeCollection).category;
   document.querySelector('.filters').hidden = Boolean(fixedCategory);
-  if (interest) products.forEach(product => interest.add(new Option(product.title + (product.specifications.length ? ' (' + product.specifications.join(', ') + ')' : ''))));
+  if (interest) products.forEach(product => interest.add(new Option(productLabel(product))));
   function render() {
     const matching = products.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (activeCollection === 'all' || p.collectionId === activeCollection));
     grid.replaceChildren(...matching.slice(0, limit).map(productCard));

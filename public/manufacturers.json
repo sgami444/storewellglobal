@@ -1,0 +1,23 @@
+[
+  {
+    "id": "assess",
+    "name": "Assess",
+    "description": "Kitchen storage and organization accessories.",
+    "logo": "assets/manufacturers/assess.png",
+    "logoSource": "Perdiem Catalog-2021.pdf, PDF page 11, left printed-page footer; native image crop, unaltered colours and proportions."
+  },
+  {
+    "id": "perdiem",
+    "name": "Perdiem",
+    "description": "Drawer systems, fittings and storage accessories.",
+    "logo": "assets/manufacturers/perdiem.png",
+    "logoSource": "https://www.assessindia.com/images/logo-1.png"
+  },
+  {
+    "id": "dazzle",
+    "name": "Dazzle",
+    "description": "Bathroom accessories and coordinated collections.",
+    "logo": "assets/manufacturers/dazzle.jpg",
+    "logoSource": "https://dazzlebath.com/wp-content/uploads/2021/09/logo.jpg"
+  }
+]
