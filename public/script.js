@@ -16,6 +16,7 @@ const railings = document.getElementById('railings');
 function selectInterest(value) {
   if (!interest) { window.location.href = '/?product=' + encodeURIComponent(value) + '#contact'; return; }
   if (![...interest.options].some(option => option.value === value)) interest.add(new Option(value, value));
+  setContactType('product');
   interest.value = value;
   document.getElementById('contact').scrollIntoView();
   interest.focus({ preventScroll: true });
@@ -137,4 +138,26 @@ if (partnershipForm) {
       partnershipStatus.textContent = 'Select and copy your introduction below, then email contact@storewellglobal.com. Nothing has been sent.';
     }
   });
+}
+
+
+function setContactType(type, focus = false) {
+  const quoteForm = document.getElementById('enquiry-form');
+  const manufacturerForm = document.getElementById('partnership-form');
+  if (!quoteForm || !manufacturerForm) return;
+  const isManufacturer = type === 'manufacturer';
+  quoteForm.hidden = isManufacturer;
+  manufacturerForm.hidden = !isManufacturer;
+  document.querySelectorAll('input[name="contact-type"]').forEach(radio => { radio.checked = radio.value === (isManufacturer ? 'manufacturer' : 'product'); });
+  if (focus) (isManufacturer ? manufacturerForm : quoteForm).elements.name.focus({preventScroll:true});
+}
+if (document.getElementById('partnership-form')) {
+  document.querySelectorAll('input[name="contact-type"]').forEach(radio => radio.addEventListener('change', () => { if (radio.checked) setContactType(radio.value); }));
+  document.querySelectorAll('[data-contact-type]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    setContactType(link.dataset.contactType);
+    document.getElementById('contact').scrollIntoView();
+    setContactType(link.dataset.contactType, true);
+  }));
+  setContactType('product');
 }

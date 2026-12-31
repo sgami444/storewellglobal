@@ -59,6 +59,12 @@ Product cards display just the manufacturer name, without the Manufacturer: pref
 
 ## Manufacturer partnership introductions
 
-The home page has a collapsible Let's work together invitation immediately after the manufacturer logos. It collects name, company/manufacturer, email, country/region, optional website, product range and partnership interests. The Open partnership email action prepares an encoded mailto draft addressed only to contact@storewellglobal.com, including a company-specific subject and all entered details. No backend submission, storage, automatic sending or file upload was added. Customers can attach catalogues/photos in their own email app.
+The home page has a Let's work together invitation within the manufacturer section, immediately above Contact. Contact presents a choice between product enquiries and manufacturer introductions. It collects name, company/manufacturer, email, country/region, optional website, product range and partnership interests. The Open partnership email action prepares an encoded mailto draft addressed only to contact@storewellglobal.com, including a company-specific subject and all entered details. No backend submission, storage, automatic sending or file upload was added. Customers can attach catalogues/photos in their own email app.
 
 Copy introduction includes recipient, subject and message. Clipboard denial shows an on-page selectable fallback. The original buyer quote form remains separate. Desktop and mobile browser checks passed for placement, disclosure, required fields, draft content/encoding, copy success and fallback, truthful status messages and overflow. No test email was sent.
+
+## Contact choice and section placement
+
+The manufacturer/logo section, including its partnership invitation, is directly before the Let’s talk requirements contact section, after About. Contact now asks whether the visitor is interested in products or is a manufacturer looking to work with StoreWell. Native radio controls switch between the separate buyer quote and manufacturer introduction forms, preserving entered values. Product enquiry buttons and Request a Quote explicitly select the buyer path; Introduce your products selects and focuses the manufacturer path. Both retain their existing email-draft/copy flows.
+
+Desktop/mobile checks passed for actual DOM section order, default form, switching both ways, manufacturer draft fields, product preselection, CTA routing/focus and horizontal overflow. Visual review completed. No test emails were sent.
