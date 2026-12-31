@@ -1,6 +1,6 @@
-# StoreWell Global
+# StoreWell Global LLC
 
-A compact coming soon page for https://storewellglobal.com. Plain HTML, CSS, and a small script that keeps the copyright year current. No build or dependencies required.
+A B2B product catalogue and email-enquiry website for https://storewellglobal.com. Plain HTML, CSS, and JavaScript; no build, dependencies, or backend required.
 
 ## Preview locally
 
@@ -14,7 +14,9 @@ Open http://127.0.0.1:4173. Stop the server with Ctrl+C.
 
 ## Update the page
 
-Edit `public/index.html` for copy and contact links, `public/styles.css` for colors and layout, and `public/favicon.svg` for the browser icon. Keep the brand, tagline, and email consistent. Contact links open the visitor's email application; this site does not collect or store submissions. Email is currently the only published contact method.
+Edit `public/products.json` for catalogue entries and source references, `public/index.html` for page copy and contact details, `public/styles.css` for layout, and `public/script.js` for filters and enquiry behavior. All 14 selected products now use locally hosted manufacturer photos; reuse was confirmed by the user. Each image source and permission note is recorded with its product. Neutral placeholders remain as a fallback for unavailable images. To add approved imagery, put optimized files in `public/assets/` and set each product’s `image` field to its relative path. Images use `object-fit: contain`; a failed image falls back to the placeholder.
+
+The form validates required fields, then opens a populated mailto draft. The visitor must send it from their own email app. Copy enquiry includes an on-page manual-copy fallback when clipboard access is denied. The site does not store or submit enquiries to a backend.
 
 ## Publish with GitHub Pages
 
@@ -40,6 +42,8 @@ Replace only conflicting website records for `@` and `www`. Leave nameservers an
 
 After DNS verifies and GitHub issues the certificate, enable **Enforce HTTPS**. Verify the root domain, the `www` redirect, assets, and contact links. GitHub handles the `www` redirect when both domain variants point to Pages. With this Actions workflow, the custom domain is configured in GitHub settings; a source `CNAME` file is not required.
 
-Only `public/` is published. There is no confirmed launch date or operating location. Domain setup and mailbox delivery are independent of the local page.
+Only `public/` is published. The Austin, Texas distribution operation is planned and in development. No launch date, local inventory, or immediate delivery is promised. Domain setup and mailbox delivery are independent of the local page.
+
+Publication of the catalogue revision was authorized by the user. Pushes to main publish through the existing GitHub Pages workflow. See `IMPLEMENTATION_NOTES.md` for verification and implementation details.
 
 Official setup references: [GitHub Pages publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).

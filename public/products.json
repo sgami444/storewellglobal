@@ -1,0 +1,226 @@
+[
+  {
+    "id": "wire-basket",
+    "category": "kitchen",
+    "manufacturer": "Assess India",
+    "title": "Wire Basket",
+    "description": "Wire basket family for planning kitchen drawer storage.",
+    "specifications": [],
+    "image": "assets/products/wire-basket.jpg",
+    "sourceUrl": "https://www.assessindia.com/product_detail.php?sub_id=6",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://www.assessindia.com/uploads/15241233875859_7.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Wire Basket from Assess India"
+  },
+  {
+    "id": "sheet-basket",
+    "category": "kitchen",
+    "manufacturer": "Assess India",
+    "title": "Sheet Basket",
+    "description": "Sheet basket family for organized kitchen storage.",
+    "specifications": [],
+    "image": "assets/products/sheet-basket.jpg",
+    "sourceUrl": "https://www.assessindia.com/product_detail.php?sub_id=7",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://www.assessindia.com/uploads/15241232864151_5.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Sheet Basket from Assess India"
+  },
+  {
+    "id": "pullout-basket",
+    "category": "kitchen",
+    "manufacturer": "Assess India",
+    "title": "Pullout Basket",
+    "description": "A pull-out basket for kitchen storage planning, listed in Assess’s wire-basket range.",
+    "specifications": [],
+    "image": "assets/products/pullout-basket.jpg",
+    "sourceUrl": "https://www.assessindia.com/product_detail.php?sub_id=6",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://www.assessindia.com/uploads/15241239791953_3.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Pullout Basket from Assess India"
+  },
+  {
+    "id": "wardrobe",
+    "category": "kitchen",
+    "manufacturer": "Assess India",
+    "title": "Wardrobe Accessories",
+    "description": "A wardrobe accessory family for cabinet and storage projects.",
+    "specifications": [],
+    "image": "assets/products/wardrobe.jpg",
+    "sourceUrl": "https://www.assessindia.com/product.php?cat_id=4",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://www.assessindia.com/uploads/15256737951286_Page_30-31_Q&Q.jpg02.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Wardrobe Accessories from Assess India"
+  },
+  {
+    "id": "corner",
+    "category": "kitchen",
+    "manufacturer": "Assess India",
+    "title": "Corner Storage",
+    "description": "Corner accessory family for kitchen storage planning.",
+    "specifications": [],
+    "image": "assets/products/corner.jpg",
+    "sourceUrl": "https://www.assessindia.com/product_detail.php?sub_id=39",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://www.assessindia.com/uploads/15254279085052_Page_14-15_Q&Q.jpg06.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Corner Storage from Assess India"
+  },
+  {
+    "id": "rack",
+    "category": "kitchen",
+    "manufacturer": "Assess India",
+    "title": "Kitchen Racks",
+    "description": "Rack family for organizing kitchen storage.",
+    "specifications": [],
+    "image": "assets/products/rack.jpg",
+    "sourceUrl": "https://www.assessindia.com/product_detail.php?sub_id=40",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://www.assessindia.com/uploads/15254288999674_Page_14-15_Q&Q.jpg012.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Kitchen Racks from Assess India"
+  },
+  {
+    "id": "ultra-slim",
+    "category": "kitchen",
+    "manufacturer": "Assess India",
+    "title": "Ultra Slim Tandem Box",
+    "description": "A drawer-system family listed in Assess’s tandem-box range.",
+    "specifications": [],
+    "image": "assets/products/ultra-slim.jpg",
+    "sourceUrl": "https://www.assessindia.com/product_detail.php?sub_id=13",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://www.assessindia.com/uploads/15254176314008_Page_04-05_Q&Q.jpg08.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Ultra Slim Tandem Box from Assess India"
+  },
+  {
+    "id": "towel-rack",
+    "category": "bathroom",
+    "manufacturer": "Dazzle Bath",
+    "title": "Emerald Towel Rack with Rod",
+    "description": "Towel storage with an integrated rod from the Emerald collection.",
+    "specifications": [
+      "Glossy finish"
+    ],
+    "image": "assets/products/towel-rack.jpg",
+    "sourceUrl": "https://dazzlebath.com/emerald/",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://dazzlebath.com/wp-content/uploads/2021/10/eureka-img-2-new.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Emerald Towel Rack with Rod from Dazzle Bath"
+  },
+  {
+    "id": "towel-rod",
+    "category": "bathroom",
+    "manufacturer": "Dazzle Bath",
+    "title": "Emerald Towel Rod",
+    "description": "A coordinating towel rod from the Emerald collection.",
+    "specifications": [
+      "Glossy finish"
+    ],
+    "image": "assets/products/towel-rod.jpg",
+    "sourceUrl": "https://dazzlebath.com/emerald/",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://dazzlebath.com/wp-content/uploads/2021/10/emerald-pro-6.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Emerald Towel Rod from Dazzle Bath"
+  },
+  {
+    "id": "paper-holder",
+    "category": "bathroom",
+    "manufacturer": "Dazzle Bath",
+    "title": "Emerald Paper Holder",
+    "description": "A bathroom paper holder from the Emerald collection.",
+    "specifications": [
+      "Glossy finish"
+    ],
+    "image": "assets/products/paper-holder.jpg",
+    "sourceUrl": "https://dazzlebath.com/emerald/",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://dazzlebath.com/wp-content/uploads/2021/10/emerald-pro-7.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Emerald Paper Holder from Dazzle Bath"
+  },
+  {
+    "id": "soap-dish",
+    "category": "bathroom",
+    "manufacturer": "Dazzle Bath",
+    "title": "Emerald Soap Dish",
+    "description": "A coordinating soap dish from the Emerald collection.",
+    "specifications": [
+      "Glossy finish"
+    ],
+    "image": "assets/products/soap-dish.jpg",
+    "sourceUrl": "https://dazzlebath.com/emerald/",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://dazzlebath.com/wp-content/uploads/2021/09/emerald-pro-3.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Emerald Soap Dish from Dazzle Bath"
+  },
+  {
+    "id": "dispenser",
+    "category": "bathroom",
+    "manufacturer": "Dazzle Bath",
+    "title": "Emerald Liquid Soap Dispenser",
+    "description": "A liquid-soap dispenser from the Emerald collection.",
+    "specifications": [
+      "Glossy finish"
+    ],
+    "image": "assets/products/dispenser.jpg",
+    "sourceUrl": "https://dazzlebath.com/emerald/",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://dazzlebath.com/wp-content/uploads/2021/10/emerald-pro-5.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Emerald Liquid Soap Dispenser from Dazzle Bath"
+  },
+  {
+    "id": "robe-hook",
+    "category": "bathroom",
+    "manufacturer": "Dazzle Bath",
+    "title": "Emerald Robe Hook",
+    "description": "A coordinating robe hook from the Emerald collection.",
+    "specifications": [
+      "Glossy finish"
+    ],
+    "image": "assets/products/robe-hook.jpg",
+    "sourceUrl": "https://dazzlebath.com/emerald/",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://dazzlebath.com/wp-content/uploads/2021/10/emerald-pro-13.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Emerald Robe Hook from Dazzle Bath"
+  },
+  {
+    "id": "tumbler",
+    "category": "bathroom",
+    "manufacturer": "Dazzle Bath",
+    "title": "Emerald Toothbrush Tumbler",
+    "description": "A toothbrush tumbler from the Emerald collection.",
+    "specifications": [
+      "Glossy finish"
+    ],
+    "image": "assets/products/tumbler.jpg",
+    "sourceUrl": "https://dazzlebath.com/emerald/",
+    "enquiryType": "Product enquiry",
+    "verifiedOn": "2026-12-31",
+    "imageSourceUrl": "https://dazzlebath.com/wp-content/uploads/2021/10/emerald-pro-4.jpg",
+    "imagePermission": "Manufacturer photo reuse confirmed by user, 2026-12-31",
+    "imageAlt": "Emerald Toothbrush Tumbler from Dazzle Bath"
+  }
+]
