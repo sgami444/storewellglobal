@@ -3,288 +3,287 @@
     "id": "bathroom-peragon",
     "title": "Peragon",
     "category": "bathroom",
-    "order": 0
+    "order": 0,
+    "aliases": []
   },
   {
     "id": "bathroom-regent",
     "title": "Regent",
     "category": "bathroom",
-    "order": 1
+    "order": 1,
+    "aliases": []
   },
   {
     "id": "bathroom-eureka",
     "title": "Eureka",
     "category": "bathroom",
-    "order": 2
+    "order": 2,
+    "aliases": []
   },
   {
     "id": "bathroom-orlov",
     "title": "Orlov",
     "category": "bathroom",
-    "order": 3
-  },
-  {
-    "id": "bathroom-orlov-black-pvd",
-    "title": "Orlov — Black PVD",
-    "category": "bathroom",
-    "order": 4
-  },
-  {
-    "id": "bathroom-orlov-rose-gold-pvd",
-    "title": "Orlov — Rose Gold PVD",
-    "category": "bathroom",
-    "order": 5
-  },
-  {
-    "id": "bathroom-orlov-gold-pvd",
-    "title": "Orlov — Gold PVD",
-    "category": "bathroom",
-    "order": 6
+    "order": 3,
+    "aliases": [
+      "bathroom-orlov-black-pvd",
+      "bathroom-orlov-rose-gold-pvd",
+      "bathroom-orlov-gold-pvd"
+    ]
   },
   {
     "id": "bathroom-arma",
     "title": "Arma",
     "category": "bathroom",
-    "order": 7
+    "order": 4,
+    "aliases": []
   },
   {
     "id": "bathroom-allanta",
     "title": "Allanta",
     "category": "bathroom",
-    "order": 8
+    "order": 5,
+    "aliases": []
   },
   {
     "id": "bathroom-fortune",
     "title": "Fortune",
     "category": "bathroom",
-    "order": 9
-  },
-  {
-    "id": "bathroom-fortune-black-pvd",
-    "title": "Fortune — Black PVD",
-    "category": "bathroom",
-    "order": 10
-  },
-  {
-    "id": "bathroom-fortune-rose-gold-pvd",
-    "title": "Fortune — Rose Gold PVD",
-    "category": "bathroom",
-    "order": 11
+    "order": 6,
+    "aliases": [
+      "bathroom-fortune-black-pvd",
+      "bathroom-fortune-rose-gold-pvd"
+    ]
   },
   {
     "id": "bathroom-peridot",
     "title": "Peridot",
     "category": "bathroom",
-    "order": 12
+    "order": 7,
+    "aliases": []
   },
   {
     "id": "bathroom-hope",
     "title": "Hope",
     "category": "bathroom",
-    "order": 13
-  },
-  {
-    "id": "bathroom-hope-zed-black",
-    "title": "Hope — Zed Black",
-    "category": "bathroom",
-    "order": 14
-  },
-  {
-    "id": "bathroom-hope-rose-gold-pvd",
-    "title": "Hope — Rose Gold PVD",
-    "category": "bathroom",
-    "order": 15
+    "order": 8,
+    "aliases": [
+      "bathroom-hope-zed-black",
+      "bathroom-hope-rose-gold-pvd"
+    ]
   },
   {
     "id": "bathroom-martin",
     "title": "Martin",
     "category": "bathroom",
-    "order": 16
-  },
-  {
-    "id": "bathroom-martin-rose-gold-pvd",
-    "title": "Martin — Rose Gold PVD",
-    "category": "bathroom",
-    "order": 17
+    "order": 9,
+    "aliases": [
+      "bathroom-martin-rose-gold-pvd"
+    ]
   },
   {
     "id": "bathroom-cross",
     "title": "Cross",
     "category": "bathroom",
-    "order": 18
+    "order": 10,
+    "aliases": []
   },
   {
     "id": "bathroom-garnet",
     "title": "Garnet",
     "category": "bathroom",
-    "order": 19
+    "order": 11,
+    "aliases": []
   },
   {
     "id": "bathroom-topaz",
     "title": "Topaz",
     "category": "bathroom",
-    "order": 20
+    "order": 12,
+    "aliases": []
   },
   {
     "id": "bathroom-emerald",
     "title": "Emerald",
     "category": "bathroom",
-    "order": 21
+    "order": 13,
+    "aliases": []
   },
   {
     "id": "bathroom-coral",
     "title": "Coral",
     "category": "bathroom",
-    "order": 22
+    "order": 14,
+    "aliases": []
   },
   {
     "id": "bathroom-mirror-cabinets",
     "title": "Mirror Cabinets",
     "category": "bathroom",
-    "order": 23
+    "order": 15,
+    "aliases": []
   },
   {
     "id": "bathroom-liquid-soap-dispensers",
     "title": "Liquid Soap Dispensers",
     "category": "bathroom",
-    "order": 24
+    "order": 16,
+    "aliases": []
   },
   {
     "id": "bathroom-additional-bath-accessories",
     "title": "Additional Bath Accessories",
     "category": "bathroom",
-    "order": 25
+    "order": 17,
+    "aliases": []
   },
   {
     "id": "bathroom-ss-304-shelves",
     "title": "SS 304 Shelves",
     "category": "bathroom",
-    "order": 26
+    "order": 18,
+    "aliases": []
   },
   {
     "id": "bathroom-glass-shelves-corners",
     "title": "Glass Shelves & Corners",
     "category": "bathroom",
-    "order": 27
+    "order": 19,
+    "aliases": []
   },
   {
     "id": "bathroom-long-floor-drainers",
     "title": "Long Floor Drainers",
     "category": "bathroom",
-    "order": 28
+    "order": 20,
+    "aliases": []
   },
   {
     "id": "bathroom-square-floor-drainers",
     "title": "Square Floor Drainers",
     "category": "bathroom",
-    "order": 29
-  },
-  {
-    "id": "bathroom-square-floor-drainers-round-outlet",
-    "title": "Square Floor Drainers — Round Outlet",
-    "category": "bathroom",
-    "order": 30
+    "order": 21,
+    "aliases": [
+      "bathroom-square-floor-drainers-round-outlet"
+    ]
   },
   {
     "id": "bathroom-round-floor-drainers",
     "title": "Round Floor Drainers",
     "category": "bathroom",
-    "order": 31
+    "order": 22,
+    "aliases": []
   },
   {
     "id": "bathroom-hook-liners",
     "title": "Hook Liners",
     "category": "bathroom",
-    "order": 32
+    "order": 23,
+    "aliases": []
   },
   {
     "id": "bathroom-shower-arms-handles-cloth-racks",
     "title": "Shower Arms, Handles & Cloth Racks",
     "category": "bathroom",
-    "order": 33
+    "order": 24,
+    "aliases": []
   },
   {
     "id": "kitchen-tandem-drawer-systems",
     "title": "Tandem Drawer Systems",
     "category": "kitchen",
-    "order": 34
+    "order": 25,
+    "aliases": []
   },
   {
     "id": "kitchen-drawer-slides-hinges",
     "title": "Drawer Slides & Hinges",
     "category": "kitchen",
-    "order": 35
+    "order": 26,
+    "aliases": []
   },
   {
     "id": "kitchen-drawer-organizers",
     "title": "Drawer Organizers",
     "category": "kitchen",
-    "order": 36
+    "order": 27,
+    "aliases": []
   },
   {
     "id": "kitchen-wire-baskets",
     "title": "Wire Baskets",
     "category": "kitchen",
-    "order": 37
+    "order": 28,
+    "aliases": []
   },
   {
     "id": "kitchen-pull-outs-trolleys",
     "title": "Pull-outs & Trolleys",
     "category": "kitchen",
-    "order": 38
+    "order": 29,
+    "aliases": []
   },
   {
     "id": "kitchen-bins-corners-spice-racks",
     "title": "Bins, Corners & Spice Racks",
     "category": "kitchen",
-    "order": 39
+    "order": 30,
+    "aliases": []
   },
   {
     "id": "kitchen-kitchen-racks-holders",
     "title": "Kitchen Racks & Holders",
     "category": "kitchen",
-    "order": 40
+    "order": 31,
+    "aliases": []
   },
   {
     "id": "kitchen-drainers-storage-trays",
     "title": "Drainers & Storage Trays",
     "category": "kitchen",
-    "order": 41
+    "order": 32,
+    "aliases": []
   },
   {
     "id": "kitchen-corner-storage-lifters",
     "title": "Corner Storage & Lifters",
     "category": "kitchen",
-    "order": 42
+    "order": 33,
+    "aliases": []
   },
   {
     "id": "kitchen-tall-storage-units",
     "title": "Tall Storage Units",
     "category": "kitchen",
-    "order": 43
+    "order": 34,
+    "aliases": []
   },
   {
     "id": "kitchen-cabinet-bed-fittings",
     "title": "Cabinet & Bed Fittings",
     "category": "kitchen",
-    "order": 44
+    "order": 35,
+    "aliases": []
   },
   {
     "id": "kitchen-sliding-door-systems",
     "title": "Sliding Door Systems",
     "category": "kitchen",
-    "order": 45
+    "order": 36,
+    "aliases": []
   },
   {
     "id": "kitchen-wardrobe-accessories",
     "title": "Wardrobe Accessories",
     "category": "kitchen",
-    "order": 46
+    "order": 37,
+    "aliases": []
   },
   {
     "id": "kitchen-profiles",
     "title": "Profiles",
     "category": "kitchen",
-    "order": 47
+    "order": 38,
+    "aliases": []
   }
 ]

@@ -33,7 +33,7 @@ function productCard(product) {
   placeholder();
   if (product.image) { const image = document.createElement('img'); image.src = '/' + product.image; image.alt = product.imageAlt || product.title; image.loading = 'lazy'; image.decoding = 'async'; image.addEventListener('error', placeholder); media.replaceChildren(image); }
   const body = document.createElement('div'); body.className = 'product-body';
-  body.append(textElement('p', product.category === 'kitchen' ? 'Kitchen Accessories' : 'Bathroom Accessories', 'eyebrow'), textElement('h3', product.title), textElement('p', 'Manufacturer: ' + product.manufacturer, 'product-manufacturer'), textElement('p', product.description));
+  body.append(textElement('p', product.category === 'kitchen' ? 'Kitchen Accessories' : 'Bathroom Accessories', 'eyebrow'), textElement('h3', product.title), textElement('p', product.manufacturer, 'product-manufacturer'), textElement('p', product.description));
   if (product.imageScope === 'collection') { const reference = textElement('a', 'View brochure range image', 'image-reference'); reference.href = '/' + product.imageFull; reference.target = '_blank'; reference.rel = 'noopener'; reference.setAttribute('aria-label', 'View ' + product.collection + ' range image in a new tab'); body.append(textElement('p', 'Collection reference image — several products shown.', 'image-note'), reference); }
   if (product.specifications.length) body.append(textElement('p', product.specifications.join(' · '), 'specs'));
   const button = textElement('button', 'Enquire About This Product', 'text-link'); button.type = 'button'; button.dataset.enquire = productLabel(product); button.setAttribute('aria-label', 'Enquire about ' + product.title); body.append(button); card.append(media, body); return card;
@@ -63,7 +63,8 @@ Promise.all([fetch('/products.json').then(r => { if (!r.ok) throw Error(); retur
   const initialLimit = pageType === 'home' ? 6 : 12;
   let limit = initialLimit;
   categories.filter(c => !fixedCategory || c.category === fixedCategory).forEach(c => collectionSelect.add(new Option(c.title, c.id)));
-  if (![...collectionSelect.options].some(o => o.value === activeCollection)) activeCollection = 'all';
+  const requestedCollection = categories.find(c => c.id === activeCollection || c.aliases?.includes(activeCollection));
+  activeCollection = requestedCollection ? requestedCollection.id : 'all';
   collectionSelect.value = activeCollection;
   if (activeCollection !== 'all') activeCategory = categories.find(c => c.id === activeCollection).category;
   document.querySelector('.filters').hidden = Boolean(fixedCategory);

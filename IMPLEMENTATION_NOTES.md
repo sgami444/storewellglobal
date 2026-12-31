@@ -5,13 +5,13 @@
 - Existing static HTML/CSS/JavaScript and GitHub Pages deployment are retained. No application dependencies, backend, CMS, framework migration, DNS changes or deployment-setting changes were introduced.
 - Routes: `/`, `/products/`, `/kitchen/`, `/bath/`. Directory endpoints also accept `/products`, `/kitchen`, and `/bath` through the host's trailing-slash redirect.
 - Main page shows the earliest six brochure entries. Dedicated pages initially show twelve. Show more reveals the next 24 matching entries, in order, and reports how many remain.
-- Products navigation opens on mouse hover, explicit click, or its keyboard-operable toggle. Escape closes it. Mobile uses the toggle. The menu groups Bath and Kitchen collections and follows their first brochure appearance, including separate finish collections.
+- Products navigation opens on mouse hover, explicit click, or its keyboard-operable toggle. Escape closes it. Mobile uses the toggle. The menu groups Bath and Kitchen collections and follows their first brochure appearance, with finishes grouped within their main collection.
 - Kitchen and Bath in the main hero panel link to their own routes.
 - Product enquiries from other routes carry the selected product/finish to the home-page email form. The existing honest mailto/copy fallback is retained. No email was sent during verification.
 
 ## Catalogue and source ordering
 
-`public/products.json` holds 535 product/finish entries: 333 bathroom and 202 kitchen entries. Size options are grouped with their product families instead of creating a card for every dimension. `public/categories.json` holds 48 ordered collection records.
+`public/products.json` holds 535 product/finish entries: 333 bathroom and 202 kitchen entries. Size options are grouped with their product families instead of creating a card for every dimension. `public/categories.json` holds 39 ordered collection records.
 
 The user-provided Dazzle Brochure (May-2026) .pdf (52 scanned pages) is ordered first. The Perdiem Catalog-2021.pdf (27 scanned spreads) follows it. Within each PDF, product entries follow source-page order. Non-product cover/company/contact/contents pages were excluded. Text on scanned pages was read with Windows OCR and compared with rendered page overviews; source file, source page, source title and brochure order remain with every product.
 
@@ -52,3 +52,7 @@ All 535 entries now carry manufacturer attribution. Kitchen attribution follows 
 ## Products navigation appearance
 
 Removed the separate chevron button from all four headers at user request. Desktop opens categories on hover or keyboard focus; ArrowDown enters the menu and Escape closes it. Products remains a direct catalogue link. On mobile, the first tap opens the categories and a second tap follows the Products link; category links and View all products remain available. No arrow is drawn beside Products.
+
+## Collection simplification
+
+Product cards display just the manufacturer name, without the Manufacturer: prefix. Finish-specific Orlov, Fortune, Hope and Martin collections are merged into their main collection; the square-drainer outlet variant is likewise grouped under Square Floor Drainers. All 535 product/finish entries and their finish specifications remain intact and in brochure order. There are 39 menu/filter collections. Legacy finish-category URLs resolve through the aliases recorded in categories.json to their main collection.
