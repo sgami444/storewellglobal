@@ -1,0 +1,290 @@
+[
+  {
+    "id": "bathroom-peragon",
+    "title": "Peragon",
+    "category": "bathroom",
+    "order": 0
+  },
+  {
+    "id": "bathroom-regent",
+    "title": "Regent",
+    "category": "bathroom",
+    "order": 1
+  },
+  {
+    "id": "bathroom-eureka",
+    "title": "Eureka",
+    "category": "bathroom",
+    "order": 2
+  },
+  {
+    "id": "bathroom-orlov",
+    "title": "Orlov",
+    "category": "bathroom",
+    "order": 3
+  },
+  {
+    "id": "bathroom-orlov-black-pvd",
+    "title": "Orlov — Black PVD",
+    "category": "bathroom",
+    "order": 4
+  },
+  {
+    "id": "bathroom-orlov-rose-gold-pvd",
+    "title": "Orlov — Rose Gold PVD",
+    "category": "bathroom",
+    "order": 5
+  },
+  {
+    "id": "bathroom-orlov-gold-pvd",
+    "title": "Orlov — Gold PVD",
+    "category": "bathroom",
+    "order": 6
+  },
+  {
+    "id": "bathroom-arma",
+    "title": "Arma",
+    "category": "bathroom",
+    "order": 7
+  },
+  {
+    "id": "bathroom-allanta",
+    "title": "Allanta",
+    "category": "bathroom",
+    "order": 8
+  },
+  {
+    "id": "bathroom-fortune",
+    "title": "Fortune",
+    "category": "bathroom",
+    "order": 9
+  },
+  {
+    "id": "bathroom-fortune-black-pvd",
+    "title": "Fortune — Black PVD",
+    "category": "bathroom",
+    "order": 10
+  },
+  {
+    "id": "bathroom-fortune-rose-gold-pvd",
+    "title": "Fortune — Rose Gold PVD",
+    "category": "bathroom",
+    "order": 11
+  },
+  {
+    "id": "bathroom-peridot",
+    "title": "Peridot",
+    "category": "bathroom",
+    "order": 12
+  },
+  {
+    "id": "bathroom-hope",
+    "title": "Hope",
+    "category": "bathroom",
+    "order": 13
+  },
+  {
+    "id": "bathroom-hope-zed-black",
+    "title": "Hope — Zed Black",
+    "category": "bathroom",
+    "order": 14
+  },
+  {
+    "id": "bathroom-hope-rose-gold-pvd",
+    "title": "Hope — Rose Gold PVD",
+    "category": "bathroom",
+    "order": 15
+  },
+  {
+    "id": "bathroom-martin",
+    "title": "Martin",
+    "category": "bathroom",
+    "order": 16
+  },
+  {
+    "id": "bathroom-martin-rose-gold-pvd",
+    "title": "Martin — Rose Gold PVD",
+    "category": "bathroom",
+    "order": 17
+  },
+  {
+    "id": "bathroom-cross",
+    "title": "Cross",
+    "category": "bathroom",
+    "order": 18
+  },
+  {
+    "id": "bathroom-garnet",
+    "title": "Garnet",
+    "category": "bathroom",
+    "order": 19
+  },
+  {
+    "id": "bathroom-topaz",
+    "title": "Topaz",
+    "category": "bathroom",
+    "order": 20
+  },
+  {
+    "id": "bathroom-emerald",
+    "title": "Emerald",
+    "category": "bathroom",
+    "order": 21
+  },
+  {
+    "id": "bathroom-coral",
+    "title": "Coral",
+    "category": "bathroom",
+    "order": 22
+  },
+  {
+    "id": "bathroom-mirror-cabinets",
+    "title": "Mirror Cabinets",
+    "category": "bathroom",
+    "order": 23
+  },
+  {
+    "id": "bathroom-liquid-soap-dispensers",
+    "title": "Liquid Soap Dispensers",
+    "category": "bathroom",
+    "order": 24
+  },
+  {
+    "id": "bathroom-additional-bath-accessories",
+    "title": "Additional Bath Accessories",
+    "category": "bathroom",
+    "order": 25
+  },
+  {
+    "id": "bathroom-ss-304-shelves",
+    "title": "SS 304 Shelves",
+    "category": "bathroom",
+    "order": 26
+  },
+  {
+    "id": "bathroom-glass-shelves-corners",
+    "title": "Glass Shelves & Corners",
+    "category": "bathroom",
+    "order": 27
+  },
+  {
+    "id": "bathroom-long-floor-drainers",
+    "title": "Long Floor Drainers",
+    "category": "bathroom",
+    "order": 28
+  },
+  {
+    "id": "bathroom-square-floor-drainers",
+    "title": "Square Floor Drainers",
+    "category": "bathroom",
+    "order": 29
+  },
+  {
+    "id": "bathroom-square-floor-drainers-round-outlet",
+    "title": "Square Floor Drainers — Round Outlet",
+    "category": "bathroom",
+    "order": 30
+  },
+  {
+    "id": "bathroom-round-floor-drainers",
+    "title": "Round Floor Drainers",
+    "category": "bathroom",
+    "order": 31
+  },
+  {
+    "id": "bathroom-hook-liners",
+    "title": "Hook Liners",
+    "category": "bathroom",
+    "order": 32
+  },
+  {
+    "id": "bathroom-shower-arms-handles-cloth-racks",
+    "title": "Shower Arms, Handles & Cloth Racks",
+    "category": "bathroom",
+    "order": 33
+  },
+  {
+    "id": "kitchen-tandem-drawer-systems",
+    "title": "Tandem Drawer Systems",
+    "category": "kitchen",
+    "order": 34
+  },
+  {
+    "id": "kitchen-drawer-slides-hinges",
+    "title": "Drawer Slides & Hinges",
+    "category": "kitchen",
+    "order": 35
+  },
+  {
+    "id": "kitchen-drawer-organizers",
+    "title": "Drawer Organizers",
+    "category": "kitchen",
+    "order": 36
+  },
+  {
+    "id": "kitchen-wire-baskets",
+    "title": "Wire Baskets",
+    "category": "kitchen",
+    "order": 37
+  },
+  {
+    "id": "kitchen-pull-outs-trolleys",
+    "title": "Pull-outs & Trolleys",
+    "category": "kitchen",
+    "order": 38
+  },
+  {
+    "id": "kitchen-bins-corners-spice-racks",
+    "title": "Bins, Corners & Spice Racks",
+    "category": "kitchen",
+    "order": 39
+  },
+  {
+    "id": "kitchen-kitchen-racks-holders",
+    "title": "Kitchen Racks & Holders",
+    "category": "kitchen",
+    "order": 40
+  },
+  {
+    "id": "kitchen-drainers-storage-trays",
+    "title": "Drainers & Storage Trays",
+    "category": "kitchen",
+    "order": 41
+  },
+  {
+    "id": "kitchen-corner-storage-lifters",
+    "title": "Corner Storage & Lifters",
+    "category": "kitchen",
+    "order": 42
+  },
+  {
+    "id": "kitchen-tall-storage-units",
+    "title": "Tall Storage Units",
+    "category": "kitchen",
+    "order": 43
+  },
+  {
+    "id": "kitchen-cabinet-bed-fittings",
+    "title": "Cabinet & Bed Fittings",
+    "category": "kitchen",
+    "order": 44
+  },
+  {
+    "id": "kitchen-sliding-door-systems",
+    "title": "Sliding Door Systems",
+    "category": "kitchen",
+    "order": 45
+  },
+  {
+    "id": "kitchen-wardrobe-accessories",
+    "title": "Wardrobe Accessories",
+    "category": "kitchen",
+    "order": 46
+  },
+  {
+    "id": "kitchen-profiles",
+    "title": "Profiles",
+    "category": "kitchen",
+    "order": 47
+  }
+]

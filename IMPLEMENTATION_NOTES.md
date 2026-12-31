@@ -1,49 +1,44 @@
-# StoreWell Global LLC catalogue
+﻿# StoreWell Global LLC — brochure catalogue
 
-Updated December 31, 2026. The user authorized publication of the catalogue and requested removal of the keyboard skip link. The link and its styles were removed. Deployment uses the unchanged GitHub Pages workflow; no DNS or repository-settings changes are required.
+## Current implementation
 
-## Completed
+- Existing static HTML/CSS/JavaScript and GitHub Pages deployment are retained. No application dependencies, backend, CMS, framework migration, DNS changes or deployment-setting changes were introduced.
+- Routes: `/`, `/products/`, `/kitchen/`, `/bath/`. Directory endpoints also accept `/products`, `/kitchen`, and `/bath` through the host's trailing-slash redirect.
+- Main page shows the earliest six brochure entries. Dedicated pages initially show twelve. Show more reveals the next 24 matching entries, in order, and reports how many remain.
+- Products navigation opens on mouse hover, explicit click, or its keyboard-operable toggle. Escape closes it. Mobile uses the toggle. The menu groups Bath and Kitchen collections and follows their first brochure appearance, including separate finish collections.
+- Kitchen and Bath in the main hero panel link to their own routes.
+- Product enquiries from other routes carry the selected product/finish to the home-page email form. The existing honest mailto/copy fallback is retained. No email was sent during verification.
 
-- Retained the dependency-free HTML/CSS/JavaScript stack, warm ivory/copper branding, domain metadata, favicon, and existing GitHub Pages workflow publishing `public/`.
-- Added responsive navigation, architectural hero, selected catalogue, four category filters, project-specific curved-glass enquiry, custom-order process, About, and quote form.
-- Fourteen verified representative entries: seven Assess India kitchen/storage/drawer families (including pull-out baskets and wardrobe accessories) and seven Dazzle Bath Emerald bathroom accessories. This is explicitly a selected range.
-- All product data lives in `public/products.json`, including source URLs, verified finish information where supported, image paths, enquiry types, and verification date. No grades, dimensions, prices, stock or distributor-status claims were inferred.
-- Updated public telephone to +1 (951) 213-1542 and retained contact@storewellglobal.com.
-- Product and railings buttons preselect the enquiry interest. Required fields use browser validation. The form opens an encoded email draft; it does not submit or store data. Copy enquiry supports both clipboard and an on-page selectable fallback. Drawings can be attached by the customer in their email application.
+## Catalogue and source ordering
 
-## Source verification and assets
+`public/products.json` holds 535 product/finish entries: 333 bathroom and 202 kitchen entries. Size options are grouped with their product families instead of creating a card for every dimension. `public/categories.json` holds 48 ordered collection records.
 
-The web reader could not retrieve Assess, but direct HTTPS retrieval succeeded. Relevant pages were inspected without crawling the full site:
+The user-provided Dazzle Brochure (May-2026) .pdf (52 scanned pages) is ordered first. The Perdiem Catalog-2021.pdf (27 scanned spreads) follows it. Within each PDF, product entries follow source-page order. Non-product cover/company/contact/contents pages were excluded. Text on scanned pages was read with Windows OCR and compared with rendered page overviews; source file, source page, source title and brochure order remain with every product.
 
-- https://www.assessindia.com/product.php?cat_id=1 — kitchen families
-- https://www.assessindia.com/product.php?cat_id=5 — tandem-box families
-- https://www.assessindia.com/product.php?cat_id=4 — wardrobe accessories
-- https://www.assessindia.com/product_detail.php?sub_id=6 — wire baskets and pull-outs
-- https://dazzlebath.com/emerald/ — named bathroom accessories and glossy finish
+Manufacturer names remain absent from visible site copy, card labels, enquiry selections and image alt text. No manufacturer contacts, brochure prices, certification claims, engineering promises or inferred delivery guarantees were added.
 
-Assess homepage template copy and unrelated claims were excluded. Detailed source references remain with each entry. Kitchen material grades/finishes are omitted because the inspected descriptions do not establish them per product.
+## Images and limitations
 
-Photo update: user confirmed manufacturer-photo reuse on December 31, 2026. All 14 products now have matching locally hosted JPEG photos under `public/assets/products/`. Each source URL, descriptive alt text and permission confirmation is recorded in `products.json`. Original proportions are preserved with object-fit contain; neutral category placeholders remain only as an unavailable-image fallback. Source JPEGs are small (17–80 KB each, approximately 0.7 MB total), so no lossy recompression or extra image tooling was needed. No remote hotlinks are used. Dazzle’s Emerald page explicitly maps its towel-rack entry to the file named eureka-img-2-new.jpg; this source mapping was retained rather than guessing from filenames.
+Manufacturer-image reuse was confirmed earlier by the user. Product images are extracted from the supplied scans and hosted locally as WebP files. Source references remain in the structured data; source PDFs are not deployed.
+
+The leading Peragon collection has 11 individually checked product crops. For the remaining densely packed pages, cards use a clearly labelled **collection reference image showing several products**, with a link to open the larger range image. These are deliberately not represented as exact individual-product photos. Page layouts, OCR uncertainty and diagram-only entries make this safer than assigning a potentially mismatched crop. A future improvement can replace range-reference images with individually supplied manufacturer assets without changing the data model or routes.
+
+Brochure label/price text was excluded or cleared from extracts. Original product imagery and proportions were retained. All catalogue image paths decode successfully. Current brochure image assets total approximately 4 MB, and product images are lazy-loaded. Old selected-range photography remains available in assets but is not used by the brochure catalogue.
 
 ## Validation
 
-- `node --check public/script.js`: passed.
-- `git diff --check`: passed after removing trailing blank line.
-- Existing project has no package.json, build command, or lint configuration; no dependencies or test framework added.
-- Headless Chrome checks at 1440px, 390px, and 320px: catalogue loading, all category filters, selected product/railings enquiry, form-detail composition, clipboard success and denied-access fallback, telephone/email links, product image slots (initial placeholder checks; followed by all 14 real-image load checks), mobile menu open/close, keyboard skip link, and absence of horizontal overflow passed.
-- One focused desktop/mobile screenshot review completed. Local QA files/screenshots remain ignored under `.preview/`; they are not part of the deployed website.
-- Actual mail-client delivery was not tested; no enquiry was sent. Browser-specific mailto limits can vary, so buyers have the copy option.
+- JavaScript syntax check: `node --check public/script.js`.
+- Git whitespace check: `git diff --check`.
+- Data validation: unique IDs, category references, contiguous brochureOrder, page-order sorting, every local image path and image decoding.
+- Headless Chrome desktop (1440px) and mobile (390px): home, Products, Kitchen and Bath routes; initial batches; Show more; category boundaries; first brochure collections; collection filter; hover/click/Escape menu; local image loading; hero links; enquiry preselection; no horizontal overflow.
+- Separate browser check: Kitchen enquiry navigates to the home form with the selected item; a directly linked Regent collection selects and filters correctly.
+- Rendered brochure overviews and focused desktop/mobile website previews inspected. Large source-page range references remain explicitly labelled.
+- No package.json/build/lint scripts exist in this static project. Temporary OCR, PDF tools, renderings and QA helpers live under ignored `.preview/`, outside publication output.
 
-## Preview and remaining steps
+## Preview and maintenance
 
-Run `python -m http.server 4173 --bind 127.0.0.1 --directory public`, then open http://127.0.0.1:4173/. Use HTTP rather than opening index.html directly because the catalogue loads JSON with fetch.
+Run `python -m http.server 4173 --bind 127.0.0.1 --directory public` and open http://127.0.0.1:4173/. Use HTTP so the JSON catalogue can load.
 
-The main H1, wordmarks, page title and company mentions now read StoreWell Global LLC, per user instruction. Review copy, product selection, and supplied company details. Publication is now authorized. A push to main triggers the unchanged GitHub Pages workflow. No backend is required for the present email flow; a real submission service would be a separate future decision.
+Edit product entries in `public/products.json`; edit menu ordering/names in `public/categories.json`. Shared behavior and styling live in `public/script.js` and `public/styles.css`. Header/footer markup is repeated across the four static HTML files; keep those in sync when editing navigation or contacts. Each route has its own title, description and canonical URL.
 
-## Publication validation
-
-The skip link was removed at user request; semantic landmarks, labelled navigation, and visible keyboard-focus styles remain. JavaScript syntax, product JSON and all 14 local image paths were checked before publication. Earlier desktop/mobile functional checks passed before this narrow removal.
-
-## Manufacturer-name presentation update
-
-At user request, manufacturer names are omitted from product tiles, image alt text, catalogue/About copy, enquiry preselection and the product dropdown. Category labels replace the tile manufacturer labels. The manufacturer and source fields remain in product data for provenance and maintenance; these static data files are still publicly accessible. Photos, product names, product identities and sources are unchanged.
+Publication uses the unchanged workflow `.github/workflows/pages.yml` on pushes to `main`. Validate the live routes, metadata, data files, representative images and deployment status after publishing.

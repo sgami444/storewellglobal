@@ -9,10 +9,12 @@ mobile.addEventListener('change', resetMenu);
 menu.addEventListener('click', () => { navigation.hidden = !navigation.hidden; menu.setAttribute('aria-expanded', String(!navigation.hidden)); });
 navigation.addEventListener('click', event => { if (event.target.closest('a') && mobile.matches) { navigation.hidden = true; menu.setAttribute('aria-expanded', 'false'); } });
 const interest = document.getElementById('interest');
+const pageType = document.body.dataset.page || 'home';
 const grid = document.getElementById('product-grid');
 const count = document.getElementById('product-count');
 const railings = document.getElementById('railings');
 function selectInterest(value) {
+  if (!interest) { window.location.href = '/?product=' + encodeURIComponent(value) + '#contact'; return; }
   if (![...interest.options].some(option => option.value === value)) interest.add(new Option(value, value));
   interest.value = value;
   document.getElementById('contact').scrollIntoView();
@@ -28,26 +30,57 @@ function productCard(product) {
   const media = document.createElement('div'); media.className = 'product-media ' + product.category;
   const placeholder = () => { media.replaceChildren(textElement('span', product.category === 'kitchen' ? 'Kitchen' : 'Bath'), textElement('small', 'Product photo pending')); };
   placeholder();
-  if (product.image) { const image = document.createElement('img'); image.src = product.image; image.alt = product.imageAlt || product.title; image.loading = 'lazy'; image.decoding = 'async'; image.addEventListener('error', placeholder); media.replaceChildren(image); }
+  if (product.image) { const image = document.createElement('img'); image.src = '/' + product.image; image.alt = product.imageAlt || product.title; image.loading = 'lazy'; image.decoding = 'async'; image.addEventListener('error', placeholder); media.replaceChildren(image); }
   const body = document.createElement('div'); body.className = 'product-body';
   body.append(textElement('p', product.category === 'kitchen' ? 'Kitchen Accessories' : 'Bathroom Accessories', 'eyebrow'), textElement('h3', product.title), textElement('p', product.description));
+  if (product.imageScope === 'collection') { const reference = textElement('a', 'View brochure range image', 'image-reference'); reference.href = '/' + product.imageFull; reference.target = '_blank'; reference.rel = 'noopener'; reference.setAttribute('aria-label', 'View ' + product.collection + ' range image in a new tab'); body.append(textElement('p', 'Collection reference image — several products shown.', 'image-note'), reference); }
   if (product.specifications.length) body.append(textElement('p', product.specifications.join(' · '), 'specs'));
-  const button = textElement('button', 'Enquire About This Product', 'text-link'); button.type = 'button'; button.dataset.enquire = product.title; button.setAttribute('aria-label', 'Enquire about ' + product.title); body.append(button); card.append(media, body); return card;
+  const button = textElement('button', 'Enquire About This Product', 'text-link'); button.type = 'button'; button.dataset.enquire = product.title + (product.specifications.length ? ' (' + product.specifications.join(', ') + ')' : ''); button.setAttribute('aria-label', 'Enquire about ' + product.title); body.append(button); card.append(media, body); return card;
 }
-fetch('products.json').then(response => { if (!response.ok) throw new Error('Catalogue unavailable'); return response.json(); }).then(products => {
-  grid.replaceChildren(...products.map(productCard));
-  products.forEach(product => interest.add(new Option(product.title)));
-  document.querySelector('.filters').hidden = false;
-  function filter(category) {
-    let visible = 0;
-    [...grid.children].forEach(card => { card.hidden = category !== 'all' && card.dataset.category !== category; if (!card.hidden) visible++; });
-    railings.hidden = !['all', 'railings'].includes(category);
-    count.textContent = category === 'railings' ? 'Project-specific railings · available on request' : visible + ' selected products' + (category === 'all' ? ' · plus curved glass railings on request' : '');
-    document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+const more = document.getElementById('show-more');
+const collectionSelect = document.getElementById('collection-filter');
+const productsMenu = document.getElementById('products-menu');
+const categoriesToggle = document.getElementById('categories-toggle');
+const productsNav = document.querySelector('.products-nav');
+function setCategories(open) { productsNav.classList.toggle('is-open', open); categoriesToggle.setAttribute('aria-expanded', String(open)); }
+categoriesToggle.addEventListener('click', () => setCategories(!productsNav.classList.contains('is-open')));
+productsNav.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse' && !mobile.matches) setCategories(true); });
+productsNav.addEventListener('pointerleave', () => { if (!productsNav.contains(document.activeElement) && !mobile.matches) setCategories(false); });
+productsNav.addEventListener('focusout', () => setTimeout(() => { if (!productsNav.contains(document.activeElement)) setCategories(false); }, 0));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (productsNav.classList.contains('is-open')) categoriesToggle.focus(); setCategories(false); } });
+document.addEventListener('click', event => { if (!productsNav.contains(event.target)) setCategories(false); });
+Promise.all([fetch('/products.json').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/categories.json').then(r => { if (!r.ok) throw Error(); return r.json(); })]).then(([products, categories]) => {
+  categories.forEach(category => {
+    const link = textElement('a', category.title); link.href = '/' + (category.category === 'kitchen' ? 'kitchen' : 'bath') + '/?collection=' + encodeURIComponent(category.id);
+    document.querySelector('[data-menu="' + category.category + '"]').append(link);
+  });
+  const fixedCategory = pageType === 'kitchen' ? 'kitchen' : pageType === 'bath' ? 'bathroom' : null;
+  let activeCategory = fixedCategory || 'all';
+  let activeCollection = new URLSearchParams(location.search).get('collection') || 'all';
+  const initialLimit = pageType === 'home' ? 6 : 12;
+  let limit = initialLimit;
+  categories.filter(c => !fixedCategory || c.category === fixedCategory).forEach(c => collectionSelect.add(new Option(c.title, c.id)));
+  if (![...collectionSelect.options].some(o => o.value === activeCollection)) activeCollection = 'all';
+  collectionSelect.value = activeCollection;
+  if (activeCollection !== 'all') activeCategory = categories.find(c => c.id === activeCollection).category;
+  document.querySelector('.filters').hidden = Boolean(fixedCategory);
+  if (interest) products.forEach(product => interest.add(new Option(product.title + (product.specifications.length ? ' (' + product.specifications.join(', ') + ')' : ''))));
+  function render() {
+    const matching = products.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (activeCollection === 'all' || p.collectionId === activeCollection));
+    grid.replaceChildren(...matching.slice(0, limit).map(productCard));
+    railings.hidden = !['all','railings'].includes(activeCategory) || fixedCategory !== null || activeCollection !== 'all';
+    count.textContent = activeCategory === 'railings' ? 'Curved glass railings — available on request' : 'Showing ' + Math.min(limit,matching.length) + ' of ' + matching.length + ' products · brochure order';
+    more.hidden = matching.length <= limit;
+    more.textContent = 'Show more (' + Math.max(0, matching.length - limit) + ' remaining)';
+    document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === activeCategory)));
+    collectionSelect.disabled = activeCategory === 'railings';
   }
-  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => filter(button.dataset.filter)));
-  filter('all');
-}).catch(() => { count.textContent = 'The catalogue could not load. Please reload the page or email us for product details.'; });
+  more.addEventListener('click', () => { const previousCount = grid.children.length; limit += 24; render(); const next = grid.children[previousCount]; if (next) { next.tabIndex = -1; next.focus({preventScroll:true}); } });
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { activeCategory = button.dataset.filter; activeCollection = 'all'; collectionSelect.value = 'all'; limit = initialLimit; render(); }));
+  collectionSelect.addEventListener('change', () => { activeCollection = collectionSelect.value; if (activeCollection !== 'all') activeCategory = categories.find(c => c.id === activeCollection).category; else activeCategory = fixedCategory || 'all'; limit = initialLimit; render(); });
+  render();
+  if (interest) { const requested = new URLSearchParams(location.search).get('product'); if (requested) selectInterest(requested); }
+}).catch(() => { count.textContent = 'The catalogue could not load. Please reload or email contact@storewellglobal.com for product details.'; });
 const form = document.getElementById('enquiry-form');
 const status = document.getElementById('form-status');
 function prepareEnquiry() {
@@ -56,12 +89,12 @@ function prepareEnquiry() {
   const fields = [['name','Name'],['company','Company'],['email','Email'],['phone','Phone'],['interest','Product / category'],['quantity','Estimated quantity'],['delivery','Delivery location'],['message','Requirements']];
   return 'StoreWell Global — Quote enquiry\n\n' + fields.map(([key,label]) => label + ': ' + (data.get(key).trim() || 'Not specified')).join('\n\n');
 }
-form.addEventListener('submit', event => {
+if (form) form.addEventListener('submit', event => {
   event.preventDefault(); const body = prepareEnquiry(); if (!body) return;
   window.location.href = 'mailto:contact@storewellglobal.com?subject=' + encodeURIComponent('StoreWell Global enquiry: ' + interest.value) + '&body=' + encodeURIComponent(body);
   status.textContent = 'Your email app has been requested. Review and send the email there. If it did not open, use Copy enquiry below. Nothing has been sent by this website.';
 });
-document.getElementById('copy-enquiry').addEventListener('click', async () => {
+if (form) document.getElementById('copy-enquiry').addEventListener('click', async () => {
   const body = prepareEnquiry(); if (!body) return;
   try { await navigator.clipboard.writeText(body); status.textContent = 'Enquiry copied. Paste it into an email to contact@storewellglobal.com. Nothing has been sent.'; }
   catch { document.getElementById('copy-fallback').hidden = false; const field = document.getElementById('enquiry-text'); field.value = body; field.focus(); field.select(); status.textContent = 'Select and copy the prepared enquiry below, then email contact@storewellglobal.com.'; }

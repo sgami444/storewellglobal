@@ -47,3 +47,9 @@ Only `public/` is published. The Austin, Texas distribution operation is planned
 Publication of the catalogue revision was authorized by the user. Pushes to main publish through the existing GitHub Pages workflow. See `IMPLEMENTATION_NOTES.md` for verification and implementation details.
 
 Official setup references: [GitHub Pages publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+## Brochure catalogue routes
+
+The site now has `/products/`, `/kitchen/` and `/bath/` pages. Kitchen and Bath in the hero panel link to those pages. All pages share `script.js`, `styles.css`, `products.json` and the ordered `categories.json` menu data. The home page starts with six products, route pages with twelve; Show more reveals another 24. Earlier brochure pages appear first, with the 2026 bath brochure before the 2021 kitchen catalogue.
+
+Brochure assets live in `public/assets/brochures/`. Some cards intentionally show labelled collection-reference images rather than individual product photographs; the larger reference opens from the card. Every entry has source-file/page metadata. See IMPLEMENTATION_NOTES.md for import scope and image limitations.
