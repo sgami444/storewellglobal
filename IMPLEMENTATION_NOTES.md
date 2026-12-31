@@ -56,3 +56,9 @@ Removed the separate chevron button from all four headers at user request. Deskt
 ## Collection simplification
 
 Product cards display just the manufacturer name, without the Manufacturer: prefix. Finish-specific Orlov, Fortune, Hope and Martin collections are merged into their main collection; the square-drainer outlet variant is likewise grouped under Square Floor Drainers. All 535 product/finish entries and their finish specifications remain intact and in brochure order. There are 39 menu/filter collections. Legacy finish-category URLs resolve through the aliases recorded in categories.json to their main collection.
+
+## Manufacturer partnership introductions
+
+The home page has a collapsible Let's work together invitation immediately after the manufacturer logos. It collects name, company/manufacturer, email, country/region, optional website, product range and partnership interests. The Open partnership email action prepares an encoded mailto draft addressed only to contact@storewellglobal.com, including a company-specific subject and all entered details. No backend submission, storage, automatic sending or file upload was added. Customers can attach catalogues/photos in their own email app.
+
+Copy introduction includes recipient, subject and message. Clipboard denial shows an on-page selectable fallback. The original buyer quote form remains separate. Desktop and mobile browser checks passed for placement, disclosure, required fields, draft content/encoding, copy success and fallback, truthful status messages and overflow. No test email was sent.

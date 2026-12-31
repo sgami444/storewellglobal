@@ -103,3 +103,38 @@ if (form) document.getElementById('copy-enquiry').addEventListener('click', asyn
   try { await navigator.clipboard.writeText(body); status.textContent = 'Enquiry copied. Paste it into an email to contact@storewellglobal.com. Nothing has been sent.'; }
   catch { document.getElementById('copy-fallback').hidden = false; const field = document.getElementById('enquiry-text'); field.value = body; field.focus(); field.select(); status.textContent = 'Select and copy the prepared enquiry below, then email contact@storewellglobal.com.'; }
 });
+
+// Manufacturer introductions prepare an email draft; no details are submitted to a server.
+const partnershipForm = document.getElementById('partnership-form');
+function preparePartnershipEnquiry() {
+  if (!partnershipForm || !partnershipForm.reportValidity()) return null;
+  const data = new FormData(partnershipForm);
+  const fields = [['name', 'Name'], ['company', 'Company / manufacturer'], ['email', 'Email'], ['country', 'Country / region'], ['website', 'Website'], ['products', 'Products manufactured or supplied'], ['interest', 'Partnership interests']];
+  const subject = 'Manufacturer partnership enquiry — ' + data.get('company').trim();
+  const body = 'Hello StoreWell Global,\n\nWe would like to explore working together.\n\n' + fields.map(([key, label]) => label + ': ' + (data.get(key).trim() || 'Not provided')).join('\n\n') + '\n\nPlease let us know the next steps for discussing a potential partnership.';
+  return { subject, body, url: 'mailto:contact@storewellglobal.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
+}
+if (partnershipForm) {
+  const partnershipStatus = document.getElementById('partnership-status');
+  partnershipForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const draft = preparePartnershipEnquiry();
+    if (!draft) return;
+    window.location.href = draft.url;
+    partnershipStatus.textContent = 'Your email app has been requested. Review the introduction, attach any catalogue or photos, and send it there. If it did not open, use Copy introduction. Nothing has been sent by this website.';
+  });
+  document.getElementById('copy-partnership').addEventListener('click', async () => {
+    const draft = preparePartnershipEnquiry();
+    if (!draft) return;
+    const introduction = 'To: contact@storewellglobal.com\nSubject: ' + draft.subject + '\n\n' + draft.body;
+    try {
+      await navigator.clipboard.writeText(introduction);
+      partnershipStatus.textContent = 'Introduction copied. Paste it into an email to contact@storewellglobal.com, review and send it yourself. Nothing has been sent.';
+    } catch {
+      document.getElementById('partnership-fallback').hidden = false;
+      const text = document.getElementById('partnership-text');
+      text.value = introduction; text.focus(); text.select();
+      partnershipStatus.textContent = 'Select and copy your introduction below, then email contact@storewellglobal.com. Nothing has been sent.';
+    }
+  });
+}

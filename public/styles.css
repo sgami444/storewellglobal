@@ -383,3 +383,5 @@ flex-direction:column}
 @media(max-width:700px){.manufacturer-grid{grid-template-columns:1fr}.manufacturer-logo{min-height:120px}}
 
 .products-nav-trigger>a{display:block;padding-block:12px;min-height:44px}
+.partnership{padding-block:48px;display:grid;grid-template-columns:1fr 1fr;gap:50px;border-bottom:1px solid var(--line);align-items:start}.partnership-intro h2{font-size:clamp(2rem,3vw,2.8rem)}.partnership-intro>p:last-child{color:var(--muted);max-width:600px;margin-bottom:0}.partnership-details{padding-top:8px}.partnership-details summary{list-style:none;cursor:pointer;width:fit-content}.partnership-details summary::-webkit-details-marker{display:none}.partnership-details summary:focus-visible{outline:3px solid var(--copper);outline-offset:4px}.partnership-details[open] summary{margin-bottom:24px}.partnership-details[open]{grid-column:1/-1;padding-top:0}.partnership-details form{max-width:850px}#partnership-status{font-size:.9rem;line-height:1.7;margin:18px 0 0}
+@media(max-width:700px){.partnership{grid-template-columns:1fr;gap:24px;padding-block:36px}.partnership-details[open]{grid-column:auto}}
