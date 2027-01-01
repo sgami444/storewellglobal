@@ -92,3 +92,11 @@ Website files are locally hosted as proportion-preserving WebP assets under `pub
 Every Dazzle entry preserves brochureImage, brochureImageScope and brochureImageAlt. Unmatched entries use those immediately. If a preferred website asset fails at runtime, the card tries its brochure image and identifies collection-range fallbacks honestly; if both fail, it shows the neutral placeholder. Existing source-page brochure references remain available.
 
 Validation: all primary/fallback asset paths and decoded images checked; kitchen data compared unchanged against the previous commit; desktop/mobile Chrome checks passed for website image loading, brochure defaults, simulated preferred-image failure, simulated double failure, range fallback captions and overflow. A focused photo contact-sheet and desktop review were completed. JavaScript syntax and Git whitespace checks passed.
+
+## Hardware-only scope and Austin contact address — January 1, 2027
+
+Removed the architectural/curved-glass railing offering from all four public pages, including the hero panel, catalogue card/filter, enquiry option, footer, page titles, social descriptions and shared JavaScript. The site now describes kitchen, bathroom and furniture hardware supply. The hero’s third focus is furniture/cabinet/wardrobe fittings, linked to the existing wardrobe catalogue. Product data and photographs are unchanged.
+
+All route headers now show Texas, United States, including mobile. Contact displays the user-provided address: 5900 Balcones Dr. Ste 100, Austin, TX 78731-4298, USA. It is labelled simply as an address; no warehouse/local-stock claim was added. The quote form includes Furniture Fittings as a general interest option.
+
+Validation passed: no architectural/curved-glass/railing strings remain in public HTML, JavaScript or JSON; node syntax and Git whitespace checks; desktop/mobile browser checks of the visible header, address, contact-choice routing and form visibility; cross-page product enquiry and deep collection links. Temporary browser tests did not send emails.

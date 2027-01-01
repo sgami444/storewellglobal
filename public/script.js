@@ -12,7 +12,6 @@ const interest = document.getElementById('interest');
 const pageType = document.body.dataset.page || 'home';
 const grid = document.getElementById('product-grid');
 const count = document.getElementById('product-count');
-const railings = document.getElementById('railings');
 function selectInterest(value) {
   if (!interest) { window.location.href = '/?product=' + encodeURIComponent(value) + '#contact'; return; }
   if (![...interest.options].some(option => option.value === value)) interest.add(new Option(value, value));
@@ -66,7 +65,7 @@ productsNav.addEventListener('pointerleave', () => { if (!productsNav.contains(d
 productsNav.addEventListener('focusout', () => setTimeout(() => { if (!productsNav.contains(document.activeElement)) setCategories(false); }, 0));
 document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (productsNav.classList.contains('is-open')) categoriesToggle.focus(); setCategories(false); } });
 document.addEventListener('click', event => { if (!productsNav.contains(event.target)) setCategories(false); });
-Promise.all([fetch('/products.json?v=20270101-dazzle-photos').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/categories.json?v=20270101-dazzle-photos').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/navigation.json?v=20270101-dazzle-photos').then(r => { if (!r.ok) throw Error(); return r.json(); })]).then(([products, categories, navigationEntries]) => {
+Promise.all([fetch('/products.json?v=20270101-hardware-supply').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/categories.json?v=20270101-hardware-supply').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/navigation.json?v=20270101-hardware-supply').then(r => { if (!r.ok) throw Error(); return r.json(); })]).then(([products, categories, navigationEntries]) => {
   navigationEntries.forEach(entry => {
     const link = textElement('a', entry.title); link.href = entry.href;
     if (entry.enquiryOnly) link.setAttribute('aria-label', 'Enquire about the ' + entry.title + ' collection');
@@ -90,12 +89,10 @@ Promise.all([fetch('/products.json?v=20270101-dazzle-photos').then(r => { if (!r
   function render() {
     const matching = products.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (activeCollection === 'all' || p.collectionId === activeCollection) && (!activeFinish || p.specifications.some(spec => spec.toLowerCase() === finishNames[activeFinish].toLowerCase())));
     grid.replaceChildren(...matching.slice(0, limit).map(productCard));
-    railings.hidden = !['all','railings'].includes(activeCategory) || fixedCategory !== null || activeCollection !== 'all';
-    count.textContent = activeCategory === 'railings' ? 'Curved glass railings — available on request' : 'Showing ' + Math.min(limit,matching.length) + ' of ' + matching.length + ' products · brochure order' + (activeFinish ? ' · ' + finishNames[activeFinish] : '');
+    count.textContent = 'Showing ' + Math.min(limit,matching.length) + ' of ' + matching.length + ' products · brochure order' + (activeFinish ? ' · ' + finishNames[activeFinish] : '');
     more.hidden = matching.length <= limit;
     more.textContent = 'Show more (' + Math.max(0, matching.length - limit) + ' remaining)';
     document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === activeCategory)));
-    collectionSelect.disabled = activeCategory === 'railings';
   }
   more.addEventListener('click', () => { const previousCount = grid.children.length; limit += 24; render(); const next = grid.children[previousCount]; if (next) { next.tabIndex = -1; next.focus({preventScroll:true}); } });
   document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { activeCategory = button.dataset.filter; activeCollection = 'all'; activeFinish = ''; collectionSelect.value = 'all'; limit = initialLimit; render(); }));
