@@ -57,3 +57,5 @@ Brochure assets live in `public/assets/brochures/`. Some cards intentionally sho
 Manufacturer names are visible on product cards and enquiry selections. The home-page Manufacturers we work with section shows the original Perdiem and Dazzle logos. Original files and source references are recorded in `public/manufacturers.json`; preserve logo colours and use `object-fit: contain` when updating their presentation.
 
 Header menu links are curated in `public/navigation.json`, separately from the complete `products.json` catalogue and collection filters. Assess-sourced kitchen products remain available with their manufacturer name hidden; the manufacturer section displays only Perdiem and Dazzle. Brochure-absent menu collections use preselected enquiry links.
+
+Dazzle product cards prefer matched manufacturer website photos stored in `public/assets/dazzle-web/`. Where no verified match exists, the brochure image remains the default. `brochureImage` retains the backup for each Dazzle entry; the shared script also tries it automatically if the preferred local image fails. Website image provenance is recorded with each matched entry in `products.json`.

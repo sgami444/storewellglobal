@@ -30,9 +30,20 @@ function productLabel(product) { return product.title + (product.manufacturer ? 
 function productCard(product) {
   const card = document.createElement('article'); card.className = 'product-card'; card.dataset.category = product.category;
   const media = document.createElement('div'); media.className = 'product-media ' + product.category;
-  const placeholder = () => { media.replaceChildren(textElement('span', product.category === 'kitchen' ? 'Kitchen' : 'Bath'), textElement('small', 'Product photo pending')); };
+  const placeholder = () => { media.replaceChildren(textElement('span', product.category === 'kitchen' ? 'Kitchen' : 'Bath'), textElement('small', 'Product photo pending')); card.querySelector('.brochure-fallback-note')?.remove(); };
   placeholder();
-  if (product.image) { const image = document.createElement('img'); image.src = '/' + product.image; image.alt = product.imageAlt || product.title; image.loading = 'lazy'; image.decoding = 'async'; image.addEventListener('error', placeholder); media.replaceChildren(image); }
+  if (product.image) {
+    const image = document.createElement('img');
+    let usingBrochure = false;
+    image.src = '/' + product.image; image.alt = product.imageAlt || product.title; image.loading = 'lazy'; image.decoding = 'async';
+    image.addEventListener('error', () => {
+      if (!usingBrochure && product.brochureImage && product.brochureImage !== product.image) {
+        usingBrochure = true; image.src = '/' + product.brochureImage; image.alt = product.brochureImageAlt || product.title;
+        if (product.brochureImageScope === 'collection') { const note = textElement('p', 'Brochure range reference — several products shown.', 'brochure-fallback-note'); media.after(note); }
+      } else placeholder();
+    });
+    media.replaceChildren(image);
+  }
   const body = document.createElement('div'); body.className = 'product-body';
   body.append(textElement('p', product.category === 'kitchen' ? 'Kitchen Accessories' : 'Bathroom Accessories', 'eyebrow'), textElement('h3', product.title));
   if (product.manufacturer) body.append(textElement('p', product.manufacturer, 'product-manufacturer'));
@@ -55,7 +66,7 @@ productsNav.addEventListener('pointerleave', () => { if (!productsNav.contains(d
 productsNav.addEventListener('focusout', () => setTimeout(() => { if (!productsNav.contains(document.activeElement)) setCategories(false); }, 0));
 document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (productsNav.classList.contains('is-open')) categoriesToggle.focus(); setCategories(false); } });
 document.addEventListener('click', event => { if (!productsNav.contains(event.target)) setCategories(false); });
-Promise.all([fetch('/products.json?v=20270101-bath-menu').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/categories.json?v=20270101-bath-menu').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/navigation.json?v=20270101-bath-menu').then(r => { if (!r.ok) throw Error(); return r.json(); })]).then(([products, categories, navigationEntries]) => {
+Promise.all([fetch('/products.json?v=20270101-dazzle-photos').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/categories.json?v=20270101-dazzle-photos').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/navigation.json?v=20270101-dazzle-photos').then(r => { if (!r.ok) throw Error(); return r.json(); })]).then(([products, categories, navigationEntries]) => {
   navigationEntries.forEach(entry => {
     const link = textElement('a', entry.title); link.href = entry.href;
     if (entry.enquiryOnly) link.setAttribute('aria-label', 'Enquire about the ' + entry.title + ' collection');
