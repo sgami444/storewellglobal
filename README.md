@@ -54,4 +54,4 @@ The site now has `/products/`, `/kitchen/` and `/bath/` pages. Kitchen and Bath 
 
 Brochure assets live in `public/assets/brochures/`. Some cards intentionally show labelled collection-reference images rather than individual product photographs; the larger reference opens from the card. Every entry has source-file/page metadata. See IMPLEMENTATION_NOTES.md for import scope and image limitations.
 
-Manufacturer names are visible on product cards and enquiry selections. The home-page Manufacturers we work with section shows the original Assess, Perdiem and Dazzle logos. Original files and source references are recorded in `public/manufacturers.json`; preserve logo colours and use `object-fit: contain` when updating their presentation.
+Manufacturer names are visible on product cards and enquiry selections. The home-page Manufacturers we work with section shows the original Perdiem and Dazzle logos. Original files and source references are recorded in `public/manufacturers.json`; preserve logo colours and use `object-fit: contain` when updating their presentation.

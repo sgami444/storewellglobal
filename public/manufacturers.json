@@ -1,12 +1,5 @@
 [
   {
-    "id": "assess",
-    "name": "Assess",
-    "description": "Kitchen storage and organization accessories.",
-    "logo": "assets/manufacturers/assess.png",
-    "logoSource": "Perdiem Catalog-2021.pdf, PDF page 11, left printed-page footer; native image crop, unaltered colours and proportions."
-  },
-  {
     "id": "perdiem",
     "name": "Perdiem",
     "description": "Drawer systems, fittings and storage accessories.",
