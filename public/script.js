@@ -99,7 +99,7 @@ Promise.all([fetch('/products.json?v=20270101-hardware-supply').then(r => { if (
   collectionSelect.addEventListener('change', () => { activeCollection = collectionSelect.value; activeFinish = ''; if (activeCollection !== 'all') activeCategory = categories.find(c => c.id === activeCollection).category; else activeCategory = fixedCategory || 'all'; limit = initialLimit; render(); });
   render();
   if (interest) { const requested = new URLSearchParams(location.search).get('product'); if (requested) selectInterest(requested); }
-}).catch(() => { count.textContent = 'The catalogue could not load. Please reload or email contact@storewellglobal.com for product details.'; });
+}).catch(() => { count.textContent = 'The catalogue could not load. Please reload or email storewellgloballlc@gmail.com for product details.'; });
 const form = document.getElementById('enquiry-form');
 const status = document.getElementById('form-status');
 function prepareEnquiry() {
@@ -110,13 +110,13 @@ function prepareEnquiry() {
 }
 if (form) form.addEventListener('submit', event => {
   event.preventDefault(); const body = prepareEnquiry(); if (!body) return;
-  window.location.href = 'mailto:contact@storewellglobal.com?subject=' + encodeURIComponent('StoreWell Global enquiry: ' + interest.value) + '&body=' + encodeURIComponent(body);
+  window.location.href = 'mailto:storewellgloballlc@gmail.com?subject=' + encodeURIComponent('StoreWell Global enquiry: ' + interest.value) + '&body=' + encodeURIComponent(body);
   status.textContent = 'Your email app has been requested. Review and send the email there. If it did not open, use Copy enquiry below. Nothing has been sent by this website.';
 });
 if (form) document.getElementById('copy-enquiry').addEventListener('click', async () => {
   const body = prepareEnquiry(); if (!body) return;
-  try { await navigator.clipboard.writeText(body); status.textContent = 'Enquiry copied. Paste it into an email to contact@storewellglobal.com. Nothing has been sent.'; }
-  catch { document.getElementById('copy-fallback').hidden = false; const field = document.getElementById('enquiry-text'); field.value = body; field.focus(); field.select(); status.textContent = 'Select and copy the prepared enquiry below, then email contact@storewellglobal.com.'; }
+  try { await navigator.clipboard.writeText(body); status.textContent = 'Enquiry copied. Paste it into an email to storewellgloballlc@gmail.com. Nothing has been sent.'; }
+  catch { document.getElementById('copy-fallback').hidden = false; const field = document.getElementById('enquiry-text'); field.value = body; field.focus(); field.select(); status.textContent = 'Select and copy the prepared enquiry below, then email storewellgloballlc@gmail.com.'; }
 });
 
 // Manufacturer introductions prepare an email draft; no details are submitted to a server.
@@ -127,7 +127,7 @@ function preparePartnershipEnquiry() {
   const fields = [['name', 'Name'], ['company', 'Company / manufacturer'], ['email', 'Email'], ['country', 'Country / region'], ['website', 'Website'], ['products', 'Products manufactured or supplied'], ['interest', 'Partnership interests']];
   const subject = 'Manufacturer partnership enquiry — ' + data.get('company').trim();
   const body = 'Hello StoreWell Global,\n\nWe would like to explore working together.\n\n' + fields.map(([key, label]) => label + ': ' + (data.get(key).trim() || 'Not provided')).join('\n\n') + '\n\nPlease let us know the next steps for discussing a potential partnership.';
-  return { subject, body, url: 'mailto:contact@storewellglobal.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
+  return { subject, body, url: 'mailto:storewellgloballlc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
 }
 if (partnershipForm) {
   const partnershipStatus = document.getElementById('partnership-status');
@@ -141,15 +141,15 @@ if (partnershipForm) {
   document.getElementById('copy-partnership').addEventListener('click', async () => {
     const draft = preparePartnershipEnquiry();
     if (!draft) return;
-    const introduction = 'To: contact@storewellglobal.com\nSubject: ' + draft.subject + '\n\n' + draft.body;
+    const introduction = 'To: storewellgloballlc@gmail.com\nSubject: ' + draft.subject + '\n\n' + draft.body;
     try {
       await navigator.clipboard.writeText(introduction);
-      partnershipStatus.textContent = 'Introduction copied. Paste it into an email to contact@storewellglobal.com, review and send it yourself. Nothing has been sent.';
+      partnershipStatus.textContent = 'Introduction copied. Paste it into an email to storewellgloballlc@gmail.com, review and send it yourself. Nothing has been sent.';
     } catch {
       document.getElementById('partnership-fallback').hidden = false;
       const text = document.getElementById('partnership-text');
       text.value = introduction; text.focus(); text.select();
-      partnershipStatus.textContent = 'Select and copy your introduction below, then email contact@storewellglobal.com. Nothing has been sent.';
+      partnershipStatus.textContent = 'Select and copy your introduction below, then email storewellgloballlc@gmail.com. Nothing has been sent.';
     }
   });
 }

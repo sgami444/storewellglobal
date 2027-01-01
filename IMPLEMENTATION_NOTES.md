@@ -100,3 +100,7 @@ Removed the architectural/curved-glass railing offering from all four public pag
 All route headers now show Texas, United States, including mobile. Contact displays the user-provided address: 5900 Balcones Dr. Ste 100, Austin, TX 78731-4298, USA. It is labelled simply as an address; no warehouse/local-stock claim was added. The quote form includes Furniture Fittings as a general interest option.
 
 Validation passed: no architectural/curved-glass/railing strings remain in public HTML, JavaScript or JSON; node syntax and Git whitespace checks; desktop/mobile browser checks of the visible header, address, contact-choice routing and form visibility; cross-page product enquiry and deep collection links. Temporary browser tests did not send emails.
+
+## Contact email update — January 1, 2027
+
+The public contact email is now storewellgloballlc@gmail.com. Updated visible contact links, product enquiry mailto recipients, manufacturer partnership drafts, no-JavaScript fallback links, copy-to-clipboard introductions, manual copy guidance and catalogue error messages. Historical references above describe earlier versions. No mailbox settings or DNS changes were made.
