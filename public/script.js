@@ -26,7 +26,7 @@ document.addEventListener('click', event => {
   if (trigger) { event.preventDefault(); selectInterest(trigger.dataset.enquire || trigger.dataset.interest); }
 });
 function textElement(tag, text, className) { const element = document.createElement(tag); element.textContent = text; if (className) element.className = className; return element; }
-function productLabel(product) { return product.title + ' — ' + product.manufacturer + (product.specifications.length ? ' (' + product.specifications.join(', ') + ')' : ''); }
+function productLabel(product) { return product.title + (product.manufacturer ? ' — ' + product.manufacturer : '') + (product.specifications.length ? ' (' + product.specifications.join(', ') + ')' : ''); }
 function productCard(product) {
   const card = document.createElement('article'); card.className = 'product-card'; card.dataset.category = product.category;
   const media = document.createElement('div'); media.className = 'product-media ' + product.category;
@@ -34,7 +34,9 @@ function productCard(product) {
   placeholder();
   if (product.image) { const image = document.createElement('img'); image.src = '/' + product.image; image.alt = product.imageAlt || product.title; image.loading = 'lazy'; image.decoding = 'async'; image.addEventListener('error', placeholder); media.replaceChildren(image); }
   const body = document.createElement('div'); body.className = 'product-body';
-  body.append(textElement('p', product.category === 'kitchen' ? 'Kitchen Accessories' : 'Bathroom Accessories', 'eyebrow'), textElement('h3', product.title), textElement('p', product.manufacturer, 'product-manufacturer'), textElement('p', product.description));
+  body.append(textElement('p', product.category === 'kitchen' ? 'Kitchen Accessories' : 'Bathroom Accessories', 'eyebrow'), textElement('h3', product.title));
+  if (product.manufacturer) body.append(textElement('p', product.manufacturer, 'product-manufacturer'));
+  body.append(textElement('p', product.description));
   if (product.imageScope === 'collection') { const reference = textElement('a', 'View brochure range image', 'image-reference'); reference.href = '/' + product.imageFull; reference.target = '_blank'; reference.rel = 'noopener'; reference.setAttribute('aria-label', 'View ' + product.collection + ' range image in a new tab'); body.append(textElement('p', 'Collection reference image — several products shown.', 'image-note'), reference); }
   if (product.specifications.length) body.append(textElement('p', product.specifications.join(' · '), 'specs'));
   const button = textElement('button', 'Enquire About This Product', 'text-link'); button.type = 'button'; button.dataset.enquire = productLabel(product); button.setAttribute('aria-label', 'Enquire about ' + product.title); body.append(button); card.append(media, body); return card;
@@ -53,16 +55,20 @@ productsNav.addEventListener('pointerleave', () => { if (!productsNav.contains(d
 productsNav.addEventListener('focusout', () => setTimeout(() => { if (!productsNav.contains(document.activeElement)) setCategories(false); }, 0));
 document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (productsNav.classList.contains('is-open')) categoriesToggle.focus(); setCategories(false); } });
 document.addEventListener('click', event => { if (!productsNav.contains(event.target)) setCategories(false); });
-Promise.all([fetch('/products.json').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/categories.json').then(r => { if (!r.ok) throw Error(); return r.json(); })]).then(([products, categories]) => {
-  categories.forEach(category => {
-    const link = textElement('a', category.title); link.href = '/' + (category.category === 'kitchen' ? 'kitchen' : 'bath') + '/?collection=' + encodeURIComponent(category.id);
-    document.querySelector('[data-menu="' + category.category + '"]').append(link);
+Promise.all([fetch('/products.json?v=20270101-bath-menu').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/categories.json?v=20270101-bath-menu').then(r => { if (!r.ok) throw Error(); return r.json(); }), fetch('/navigation.json?v=20270101-bath-menu').then(r => { if (!r.ok) throw Error(); return r.json(); })]).then(([products, categories, navigationEntries]) => {
+  navigationEntries.forEach(entry => {
+    const link = textElement('a', entry.title); link.href = entry.href;
+    if (entry.enquiryOnly) link.setAttribute('aria-label', 'Enquire about the ' + entry.title + ' collection');
+    document.querySelector('[data-menu="' + entry.category + '"]').append(link);
   });
   const fixedCategory = pageType === 'kitchen' ? 'kitchen' : pageType === 'bath' ? 'bathroom' : null;
   let activeCategory = fixedCategory || 'all';
   let activeCollection = new URLSearchParams(location.search).get('collection') || 'all';
   const initialLimit = pageType === 'home' ? 6 : 12;
   let limit = initialLimit;
+  let activeFinish = new URLSearchParams(location.search).get('finish') || '';
+  const finishNames = { 'black-pvd': 'Black PVD finish', 'rose-gold-pvd': 'Rose gold PVD finish' };
+  if (!finishNames[activeFinish] || !['bathroom-orlov','bathroom-fortune'].includes(activeCollection)) activeFinish = '';
   categories.filter(c => !fixedCategory || c.category === fixedCategory).forEach(c => collectionSelect.add(new Option(c.title, c.id)));
   const requestedCollection = categories.find(c => c.id === activeCollection || c.aliases?.includes(activeCollection));
   activeCollection = requestedCollection ? requestedCollection.id : 'all';
@@ -71,18 +77,18 @@ Promise.all([fetch('/products.json').then(r => { if (!r.ok) throw Error(); retur
   document.querySelector('.filters').hidden = Boolean(fixedCategory);
   if (interest) products.forEach(product => interest.add(new Option(productLabel(product))));
   function render() {
-    const matching = products.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (activeCollection === 'all' || p.collectionId === activeCollection));
+    const matching = products.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (activeCollection === 'all' || p.collectionId === activeCollection) && (!activeFinish || p.specifications.some(spec => spec.toLowerCase() === finishNames[activeFinish].toLowerCase())));
     grid.replaceChildren(...matching.slice(0, limit).map(productCard));
     railings.hidden = !['all','railings'].includes(activeCategory) || fixedCategory !== null || activeCollection !== 'all';
-    count.textContent = activeCategory === 'railings' ? 'Curved glass railings — available on request' : 'Showing ' + Math.min(limit,matching.length) + ' of ' + matching.length + ' products · brochure order';
+    count.textContent = activeCategory === 'railings' ? 'Curved glass railings — available on request' : 'Showing ' + Math.min(limit,matching.length) + ' of ' + matching.length + ' products · brochure order' + (activeFinish ? ' · ' + finishNames[activeFinish] : '');
     more.hidden = matching.length <= limit;
     more.textContent = 'Show more (' + Math.max(0, matching.length - limit) + ' remaining)';
     document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === activeCategory)));
     collectionSelect.disabled = activeCategory === 'railings';
   }
   more.addEventListener('click', () => { const previousCount = grid.children.length; limit += 24; render(); const next = grid.children[previousCount]; if (next) { next.tabIndex = -1; next.focus({preventScroll:true}); } });
-  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { activeCategory = button.dataset.filter; activeCollection = 'all'; collectionSelect.value = 'all'; limit = initialLimit; render(); }));
-  collectionSelect.addEventListener('change', () => { activeCollection = collectionSelect.value; if (activeCollection !== 'all') activeCategory = categories.find(c => c.id === activeCollection).category; else activeCategory = fixedCategory || 'all'; limit = initialLimit; render(); });
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { activeCategory = button.dataset.filter; activeCollection = 'all'; activeFinish = ''; collectionSelect.value = 'all'; limit = initialLimit; render(); }));
+  collectionSelect.addEventListener('change', () => { activeCollection = collectionSelect.value; activeFinish = ''; if (activeCollection !== 'all') activeCategory = categories.find(c => c.id === activeCollection).category; else activeCategory = fixedCategory || 'all'; limit = initialLimit; render(); });
   render();
   if (interest) { const requested = new URLSearchParams(location.search).get('product'); if (requested) selectInterest(requested); }
 }).catch(() => { count.textContent = 'The catalogue could not load. Please reload or email contact@storewellglobal.com for product details.'; });

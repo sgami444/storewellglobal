@@ -138,31 +138,27 @@
     "aliases": []
   },
   {
-    "id": "bathroom-ss-304-shelves",
-    "title": "SS 304 Shelves",
+    "id": "bathroom-shelf",
+    "title": "Shelf",
     "category": "bathroom",
     "order": 18,
-    "aliases": []
-  },
-  {
-    "id": "bathroom-glass-shelves-corners",
-    "title": "Glass Shelves & Corners",
-    "category": "bathroom",
-    "order": 19,
-    "aliases": []
+    "aliases": [
+      "bathroom-glass-shelves-corners",
+      "bathroom-ss-304-shelves"
+    ]
   },
   {
     "id": "bathroom-long-floor-drainers",
     "title": "Long Floor Drainers",
     "category": "bathroom",
-    "order": 20,
+    "order": 19,
     "aliases": []
   },
   {
     "id": "bathroom-square-floor-drainers",
     "title": "Square Floor Drainers",
     "category": "bathroom",
-    "order": 21,
+    "order": 20,
     "aliases": [
       "bathroom-square-floor-drainers-round-outlet"
     ]
@@ -171,119 +167,119 @@
     "id": "bathroom-round-floor-drainers",
     "title": "Round Floor Drainers",
     "category": "bathroom",
-    "order": 22,
+    "order": 21,
     "aliases": []
   },
   {
     "id": "bathroom-hook-liners",
     "title": "Hook Liners",
     "category": "bathroom",
-    "order": 23,
+    "order": 22,
     "aliases": []
   },
   {
     "id": "bathroom-shower-arms-handles-cloth-racks",
     "title": "Shower Arms, Handles & Cloth Racks",
     "category": "bathroom",
-    "order": 24,
+    "order": 23,
     "aliases": []
   },
   {
     "id": "kitchen-tandem-drawer-systems",
     "title": "Tandem Drawer Systems",
     "category": "kitchen",
-    "order": 25,
+    "order": 24,
     "aliases": []
   },
   {
     "id": "kitchen-drawer-slides-hinges",
     "title": "Drawer Slides & Hinges",
     "category": "kitchen",
-    "order": 26,
+    "order": 25,
     "aliases": []
   },
   {
     "id": "kitchen-drawer-organizers",
     "title": "Drawer Organizers",
     "category": "kitchen",
-    "order": 27,
+    "order": 26,
     "aliases": []
   },
   {
     "id": "kitchen-wire-baskets",
     "title": "Wire Baskets",
     "category": "kitchen",
-    "order": 28,
+    "order": 27,
     "aliases": []
   },
   {
     "id": "kitchen-pull-outs-trolleys",
     "title": "Pull-outs & Trolleys",
     "category": "kitchen",
-    "order": 29,
+    "order": 28,
     "aliases": []
   },
   {
     "id": "kitchen-bins-corners-spice-racks",
     "title": "Bins, Corners & Spice Racks",
     "category": "kitchen",
-    "order": 30,
+    "order": 29,
     "aliases": []
   },
   {
     "id": "kitchen-kitchen-racks-holders",
     "title": "Kitchen Racks & Holders",
     "category": "kitchen",
-    "order": 31,
+    "order": 30,
     "aliases": []
   },
   {
     "id": "kitchen-drainers-storage-trays",
     "title": "Drainers & Storage Trays",
     "category": "kitchen",
-    "order": 32,
+    "order": 31,
     "aliases": []
   },
   {
     "id": "kitchen-corner-storage-lifters",
     "title": "Corner Storage & Lifters",
     "category": "kitchen",
-    "order": 33,
+    "order": 32,
     "aliases": []
   },
   {
     "id": "kitchen-tall-storage-units",
     "title": "Tall Storage Units",
     "category": "kitchen",
-    "order": 34,
+    "order": 33,
     "aliases": []
   },
   {
     "id": "kitchen-cabinet-bed-fittings",
     "title": "Cabinet & Bed Fittings",
     "category": "kitchen",
-    "order": 35,
+    "order": 34,
     "aliases": []
   },
   {
     "id": "kitchen-sliding-door-systems",
     "title": "Sliding Door Systems",
     "category": "kitchen",
-    "order": 36,
+    "order": 35,
     "aliases": []
   },
   {
     "id": "kitchen-wardrobe-accessories",
     "title": "Wardrobe Accessories",
     "category": "kitchen",
-    "order": 37,
+    "order": 36,
     "aliases": []
   },
   {
     "id": "kitchen-profiles",
     "title": "Profiles",
     "category": "kitchen",
-    "order": 38,
+    "order": 37,
     "aliases": []
   }
 ]
